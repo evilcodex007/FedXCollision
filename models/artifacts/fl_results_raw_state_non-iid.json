@@ -1,0 +1,483 @@
+{
+  "framework": "Flower (flwr) FedAvg strategy + PyTorch MLP, single-process simulation",
+  "feature_set": "raw_state",
+  "distribution": "non-iid",
+  "rounds": 8,
+  "local_epochs": 4,
+  "client_count": 3,
+  "clients": [
+    {
+      "client_id": "client_1",
+      "name": "Warehouse A",
+      "samples": 420,
+      "train_samples": 357,
+      "local_val_samples": 63,
+      "class_distribution": {
+        "No Collision": 126,
+        "Head-on Collision": 154,
+        "Cross Collision": 42,
+        "Node Occupancy": 42,
+        "Shelf Occupancy": 56
+      }
+    },
+    {
+      "client_id": "client_2",
+      "name": "Warehouse B",
+      "samples": 448,
+      "train_samples": 380,
+      "local_val_samples": 68,
+      "class_distribution": {
+        "No Collision": 84,
+        "Head-on Collision": 56,
+        "Cross Collision": 168,
+        "Node Occupancy": 70,
+        "Shelf Occupancy": 70
+      }
+    },
+    {
+      "client_id": "client_3",
+      "name": "Warehouse C",
+      "samples": 532,
+      "train_samples": 452,
+      "local_val_samples": 80,
+      "class_distribution": {
+        "No Collision": 70,
+        "Head-on Collision": 70,
+        "Cross Collision": 70,
+        "Node Occupancy": 168,
+        "Shelf Occupancy": 154
+      }
+    }
+  ],
+  "scaler": {
+    "method": "federated sums (count, sum, sum of squares)",
+    "samples": 1189
+  },
+  "round_history": [
+    {
+      "round": 1,
+      "global_loss": 1.3901,
+      "global_accuracy": 0.46,
+      "global_f1": 0.3864,
+      "federated_eval_loss": 1.4035,
+      "federated_eval_accuracy": 0.4597,
+      "aggregated_train_loss": 1.4422,
+      "participating_clients": 3,
+      "clients": [
+        {
+          "client_id": "client_1",
+          "name": "Warehouse A",
+          "samples": 357,
+          "train_loss": 1.427,
+          "local_accuracy": 0.4846,
+          "val_accuracy": 0.4762
+        },
+        {
+          "client_id": "client_2",
+          "name": "Warehouse B",
+          "samples": 380,
+          "train_loss": 1.4557,
+          "local_accuracy": 0.4658,
+          "val_accuracy": 0.4706
+        },
+        {
+          "client_id": "client_3",
+          "name": "Warehouse C",
+          "samples": 452,
+          "train_loss": 1.4428,
+          "local_accuracy": 0.5531,
+          "val_accuracy": 0.5
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "global_loss": 1.1827,
+      "global_accuracy": 0.5514,
+      "global_f1": 0.5218,
+      "federated_eval_loss": 1.2068,
+      "federated_eval_accuracy": 0.5687,
+      "aggregated_train_loss": 1.237,
+      "participating_clients": 3,
+      "clients": [
+        {
+          "client_id": "client_1",
+          "name": "Warehouse A",
+          "samples": 357,
+          "train_loss": 1.2592,
+          "local_accuracy": 0.5462,
+          "val_accuracy": 0.5556
+        },
+        {
+          "client_id": "client_2",
+          "name": "Warehouse B",
+          "samples": 380,
+          "train_loss": 1.278,
+          "local_accuracy": 0.6237,
+          "val_accuracy": 0.6324
+        },
+        {
+          "client_id": "client_3",
+          "name": "Warehouse C",
+          "samples": 452,
+          "train_loss": 1.1849,
+          "local_accuracy": 0.6217,
+          "val_accuracy": 0.5375
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "global_loss": 1.0506,
+      "global_accuracy": 0.6743,
+      "global_f1": 0.6663,
+      "federated_eval_loss": 1.0718,
+      "federated_eval_accuracy": 0.6635,
+      "aggregated_train_loss": 1.083,
+      "participating_clients": 3,
+      "clients": [
+        {
+          "client_id": "client_1",
+          "name": "Warehouse A",
+          "samples": 357,
+          "train_loss": 1.1266,
+          "local_accuracy": 0.5434,
+          "val_accuracy": 0.6032
+        },
+        {
+          "client_id": "client_2",
+          "name": "Warehouse B",
+          "samples": 380,
+          "train_loss": 1.1065,
+          "local_accuracy": 0.7,
+          "val_accuracy": 0.7206
+        },
+        {
+          "client_id": "client_3",
+          "name": "Warehouse C",
+          "samples": 452,
+          "train_loss": 1.0288,
+          "local_accuracy": 0.6792,
+          "val_accuracy": 0.5625
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "global_loss": 0.9644,
+      "global_accuracy": 0.6914,
+      "global_f1": 0.6835,
+      "federated_eval_loss": 0.979,
+      "federated_eval_accuracy": 0.7014,
+      "aggregated_train_loss": 0.9785,
+      "participating_clients": 3,
+      "clients": [
+        {
+          "client_id": "client_1",
+          "name": "Warehouse A",
+          "samples": 357,
+          "train_loss": 1.0415,
+          "local_accuracy": 0.5938,
+          "val_accuracy": 0.6667
+        },
+        {
+          "client_id": "client_2",
+          "name": "Warehouse B",
+          "samples": 380,
+          "train_loss": 0.9847,
+          "local_accuracy": 0.7289,
+          "val_accuracy": 0.7794
+        },
+        {
+          "client_id": "client_3",
+          "name": "Warehouse C",
+          "samples": 452,
+          "train_loss": 0.9234,
+          "local_accuracy": 0.7301,
+          "val_accuracy": 0.625
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "global_loss": 0.8883,
+      "global_accuracy": 0.7171,
+      "global_f1": 0.7101,
+      "federated_eval_loss": 0.897,
+      "federated_eval_accuracy": 0.7156,
+      "aggregated_train_loss": 0.9001,
+      "participating_clients": 3,
+      "clients": [
+        {
+          "client_id": "client_1",
+          "name": "Warehouse A",
+          "samples": 357,
+          "train_loss": 0.9705,
+          "local_accuracy": 0.6303,
+          "val_accuracy": 0.6667
+        },
+        {
+          "client_id": "client_2",
+          "name": "Warehouse B",
+          "samples": 380,
+          "train_loss": 0.9038,
+          "local_accuracy": 0.7816,
+          "val_accuracy": 0.8382
+        },
+        {
+          "client_id": "client_3",
+          "name": "Warehouse C",
+          "samples": 452,
+          "train_loss": 0.8414,
+          "local_accuracy": 0.7478,
+          "val_accuracy": 0.625
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "global_loss": 0.8238,
+      "global_accuracy": 0.7371,
+      "global_f1": 0.73,
+      "federated_eval_loss": 0.8345,
+      "federated_eval_accuracy": 0.7535,
+      "aggregated_train_loss": 0.8312,
+      "participating_clients": 3,
+      "clients": [
+        {
+          "client_id": "client_1",
+          "name": "Warehouse A",
+          "samples": 357,
+          "train_loss": 0.9091,
+          "local_accuracy": 0.6695,
+          "val_accuracy": 0.6825
+        },
+        {
+          "client_id": "client_2",
+          "name": "Warehouse B",
+          "samples": 380,
+          "train_loss": 0.8171,
+          "local_accuracy": 0.8,
+          "val_accuracy": 0.8382
+        },
+        {
+          "client_id": "client_3",
+          "name": "Warehouse C",
+          "samples": 452,
+          "train_loss": 0.7814,
+          "local_accuracy": 0.7832,
+          "val_accuracy": 0.6875
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "global_loss": 0.7672,
+      "global_accuracy": 0.7543,
+      "global_f1": 0.7457,
+      "federated_eval_loss": 0.7807,
+      "federated_eval_accuracy": 0.7536,
+      "aggregated_train_loss": 0.7706,
+      "participating_clients": 3,
+      "clients": [
+        {
+          "client_id": "client_1",
+          "name": "Warehouse A",
+          "samples": 357,
+          "train_loss": 0.8553,
+          "local_accuracy": 0.6835,
+          "val_accuracy": 0.6825
+        },
+        {
+          "client_id": "client_2",
+          "name": "Warehouse B",
+          "samples": 380,
+          "train_loss": 0.748,
+          "local_accuracy": 0.8132,
+          "val_accuracy": 0.8529
+        },
+        {
+          "client_id": "client_3",
+          "name": "Warehouse C",
+          "samples": 452,
+          "train_loss": 0.7226,
+          "local_accuracy": 0.7965,
+          "val_accuracy": 0.7125
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "global_loss": 0.7196,
+      "global_accuracy": 0.7571,
+      "global_f1": 0.7465,
+      "federated_eval_loss": 0.7369,
+      "federated_eval_accuracy": 0.7583,
+      "aggregated_train_loss": 0.726,
+      "participating_clients": 3,
+      "clients": [
+        {
+          "client_id": "client_1",
+          "name": "Warehouse A",
+          "samples": 357,
+          "train_loss": 0.8186,
+          "local_accuracy": 0.7199,
+          "val_accuracy": 0.6825
+        },
+        {
+          "client_id": "client_2",
+          "name": "Warehouse B",
+          "samples": 380,
+          "train_loss": 0.6922,
+          "local_accuracy": 0.8184,
+          "val_accuracy": 0.8676
+        },
+        {
+          "client_id": "client_3",
+          "name": "Warehouse C",
+          "samples": 452,
+          "train_loss": 0.6812,
+          "local_accuracy": 0.8142,
+          "val_accuracy": 0.7375
+        }
+      ]
+    }
+  ],
+  "federated_global": {
+    "accuracy": 0.7571,
+    "precision": 0.7542,
+    "recall": 0.7571,
+    "f1_score": 0.7465,
+    "precision_weighted": 0.7542,
+    "recall_weighted": 0.7571,
+    "f1_weighted": 0.7465,
+    "hazard_miss_rate": 0.0536,
+    "hazard_missed": 15,
+    "hazard_total": 280,
+    "false_alarm_rate": 0.5429,
+    "confusion_matrix": [
+      [
+        32,
+        5,
+        9,
+        4,
+        20
+      ],
+      [
+        0,
+        54,
+        0,
+        15,
+        1
+      ],
+      [
+        0,
+        0,
+        64,
+        3,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        70,
+        0
+      ],
+      [
+        15,
+        5,
+        1,
+        4,
+        45
+      ]
+    ],
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "No Collision",
+        "precision": 0.6809,
+        "recall": 0.4571,
+        "f1": 0.547,
+        "support": 70
+      },
+      {
+        "class_id": 1,
+        "class_name": "Head-on Collision",
+        "precision": 0.8438,
+        "recall": 0.7714,
+        "f1": 0.806,
+        "support": 70
+      },
+      {
+        "class_id": 2,
+        "class_name": "Cross Collision",
+        "precision": 0.8649,
+        "recall": 0.9143,
+        "f1": 0.8889,
+        "support": 70
+      },
+      {
+        "class_id": 3,
+        "class_name": "Node Occupancy",
+        "precision": 0.7292,
+        "recall": 1.0,
+        "f1": 0.8434,
+        "support": 70
+      },
+      {
+        "class_id": 4,
+        "class_name": "Shelf Occupancy",
+        "precision": 0.6522,
+        "recall": 0.6429,
+        "f1": 0.6475,
+        "support": 70
+      }
+    ],
+    "roc_auc_ovr_macro": 0.9218
+  },
+  "centralized_comparison": {
+    "random_forest": {
+      "accuracy": 0.9057,
+      "precision": 0.9193,
+      "recall": 0.9057,
+      "f1_score": 0.9059,
+      "hazard_miss_rate": 0.0036
+    },
+    "centralized_mlp": {
+      "accuracy": 0.8029,
+      "precision": 0.8046,
+      "recall": 0.8029,
+      "f1_score": 0.7982,
+      "hazard_miss_rate": 0.0607
+    },
+    "federated_mlp": {
+      "accuracy": 0.7571,
+      "precision": 0.7542,
+      "recall": 0.7571,
+      "f1_score": 0.7465,
+      "hazard_miss_rate": 0.0536
+    }
+  },
+  "evaluation_note": "global_* metrics use the same held-out test split as the centralised models (split seed 42); federated_eval_* metrics are the Flower-aggregated results of each client evaluating on its own local validation split.",
+  "run_config": {
+    "trained_at_utc": "2026-12-09T18:41:47+00:00",
+    "seed": 42,
+    "data_split_seed": 42,
+    "local_val_fraction": 0.15,
+    "client_batch_size": 32,
+    "client_lr": 0.001,
+    "environment": {
+      "python": "3.13.14",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit_learn": "1.10.0",
+      "torch": "2.15.0+cpu",
+      "torch_device": "cpu",
+      "cuda_available": "False",
+      "flwr": "1.46.0",
+      "shap": "0.54.1"
+    }
+  }
+}

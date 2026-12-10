@@ -1,0 +1,422 @@
+{
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1",
+    "torch": "2.15.0+cu132",
+    "torch_device": "cpu",
+    "cuda_available": "False",
+    "flwr": "1.46.0",
+    "shap": "0.54.1"
+  },
+  "dataset_sha256": "6106a63ebf23aee29e0e475b1b0348310c35f8a861f7d536186ccb94c2e07890",
+  "label_circularity": {
+    "rule_reimplemented_on_features_agreement": 1.0,
+    "decision_tree_test_accuracy": {
+      "depth_2": 0.5971,
+      "depth_3": 0.8,
+      "depth_4": 0.9971,
+      "depth_5": 0.9971
+    },
+    "interpretation": "If agreement is ~1.0 and a shallow tree is near-perfect, the engineered features contain the labelling rule's inputs."
+  },
+  "centralised": {
+    "engineered": {
+      "random_forest": {
+        "accuracy": {
+          "mean": 0.9914,
+          "std": 0.0018
+        },
+        "macro_f1": {
+          "mean": 0.9914,
+          "std": 0.0018
+        },
+        "hazard_miss_rate": {
+          "mean": 0.0036,
+          "std": 0.0
+        }
+      },
+      "centralized_mlp": {
+        "accuracy": {
+          "mean": 0.9743,
+          "std": 0.0044
+        },
+        "macro_f1": {
+          "mean": 0.9744,
+          "std": 0.0044
+        },
+        "hazard_miss_rate": {
+          "mean": 0.0186,
+          "std": 0.0027
+        }
+      }
+    },
+    "raw_state": {
+      "random_forest": {
+        "accuracy": {
+          "mean": 0.9063,
+          "std": 0.0046
+        },
+        "macro_f1": {
+          "mean": 0.9062,
+          "std": 0.0048
+        },
+        "hazard_miss_rate": {
+          "mean": 0.0036,
+          "std": 0.0022
+        }
+      },
+      "centralized_mlp": {
+        "accuracy": {
+          "mean": 0.8126,
+          "std": 0.0067
+        },
+        "macro_f1": {
+          "mean": 0.8062,
+          "std": 0.0079
+        },
+        "hazard_miss_rate": {
+          "mean": 0.05,
+          "std": 0.005
+        }
+      }
+    }
+  },
+  "federated": {
+    "engineered": {
+      "iid": {
+        "accuracy": {
+          "mean": 0.9609,
+          "std": 0.0054
+        },
+        "macro_f1": {
+          "mean": 0.9612,
+          "std": 0.0053
+        },
+        "hazard_miss_rate": {
+          "mean": 0.0274,
+          "std": 0.0033
+        }
+      },
+      "non-iid": {
+        "accuracy": {
+          "mean": 0.9571,
+          "std": 0.0023
+        },
+        "macro_f1": {
+          "mean": 0.9575,
+          "std": 0.0024
+        },
+        "hazard_miss_rate": {
+          "mean": 0.0309,
+          "std": 0.0016
+        }
+      }
+    },
+    "raw_state": {
+      "iid": {
+        "accuracy": {
+          "mean": 0.7657,
+          "std": 0.0093
+        },
+        "macro_f1": {
+          "mean": 0.7555,
+          "std": 0.0114
+        },
+        "hazard_miss_rate": {
+          "mean": 0.0583,
+          "std": 0.0017
+        }
+      },
+      "non-iid": {
+        "accuracy": {
+          "mean": 0.7581,
+          "std": 0.0036
+        },
+        "macro_f1": {
+          "mean": 0.7499,
+          "std": 0.0035
+        },
+        "hazard_miss_rate": {
+          "mean": 0.0655,
+          "std": 0.0017
+        }
+      }
+    }
+  },
+  "scenario_generalisation": {
+    "rows": 7320,
+    "class_counts": {
+      "0": 6160,
+      "1": 273,
+      "2": 342,
+      "3": 297,
+      "4": 248
+    },
+    "engineered": {
+      "random_forest": {
+        "accuracy": 0.9919,
+        "f1_score": 0.9713,
+        "hazard_miss_rate": 0.0034,
+        "false_alarm_rate": 0.0045,
+        "confusion_matrix": [
+          [
+            6132,
+            4,
+            2,
+            22,
+            0
+          ],
+          [
+            0,
+            261,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            337,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            10,
+            287,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            244
+          ]
+        ]
+      },
+      "centralized_mlp": {
+        "accuracy": 0.9686,
+        "f1_score": 0.9111,
+        "hazard_miss_rate": 0.0931,
+        "false_alarm_rate": 0.0138,
+        "confusion_matrix": [
+          [
+            6075,
+            12,
+            46,
+            27,
+            0
+          ],
+          [
+            26,
+            235,
+            12,
+            0,
+            0
+          ],
+          [
+            63,
+            0,
+            277,
+            2,
+            0
+          ],
+          [
+            7,
+            0,
+            23,
+            267,
+            0
+          ],
+          [
+            12,
+            0,
+            0,
+            0,
+            236
+          ]
+        ]
+      },
+      "federated_mlp": {
+        "accuracy": 0.959,
+        "f1_score": 0.8842,
+        "hazard_miss_rate": 0.1034,
+        "false_alarm_rate": 0.0205,
+        "confusion_matrix": [
+          [
+            6034,
+            9,
+            63,
+            54,
+            0
+          ],
+          [
+            37,
+            218,
+            18,
+            0,
+            0
+          ],
+          [
+            65,
+            1,
+            274,
+            2,
+            0
+          ],
+          [
+            7,
+            0,
+            33,
+            257,
+            0
+          ],
+          [
+            11,
+            0,
+            0,
+            0,
+            237
+          ]
+        ]
+      }
+    },
+    "raw_state": {
+      "random_forest": {
+        "accuracy": 0.7093,
+        "f1_score": 0.4323,
+        "hazard_miss_rate": 0.3422,
+        "false_alarm_rate": 0.2416,
+        "confusion_matrix": [
+          [
+            4672,
+            88,
+            774,
+            7,
+            619
+          ],
+          [
+            122,
+            66,
+            63,
+            0,
+            22
+          ],
+          [
+            123,
+            5,
+            187,
+            0,
+            27
+          ],
+          [
+            94,
+            0,
+            28,
+            99,
+            76
+          ],
+          [
+            58,
+            0,
+            0,
+            22,
+            168
+          ]
+        ]
+      },
+      "centralized_mlp": {
+        "accuracy": 0.5044,
+        "f1_score": 0.3634,
+        "hazard_miss_rate": 0.3224,
+        "false_alarm_rate": 0.464,
+        "confusion_matrix": [
+          [
+            3302,
+            61,
+            332,
+            0,
+            2465
+          ],
+          [
+            80,
+            39,
+            63,
+            0,
+            91
+          ],
+          [
+            128,
+            31,
+            151,
+            0,
+            32
+          ],
+          [
+            37,
+            2,
+            23,
+            131,
+            104
+          ],
+          [
+            129,
+            20,
+            14,
+            16,
+            69
+          ]
+        ]
+      },
+      "federated_mlp": {
+        "accuracy": 0.425,
+        "f1_score": 0.2918,
+        "hazard_miss_rate": 0.3181,
+        "false_alarm_rate": 0.5555,
+        "confusion_matrix": [
+          [
+            2738,
+            106,
+            715,
+            79,
+            2522
+          ],
+          [
+            87,
+            36,
+            87,
+            0,
+            63
+          ],
+          [
+            119,
+            28,
+            161,
+            0,
+            34
+          ],
+          [
+            40,
+            0,
+            52,
+            114,
+            91
+          ],
+          [
+            123,
+            9,
+            18,
+            36,
+            62
+          ]
+        ]
+      }
+    }
+  },
+  "runtime_sec": 104.2
+}

@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #040711;
+    --bg-panel: #091022;
+    --bg-card: #0d162d;
+    --border-subtle: rgba(0, 229, 255, 0.2);
+    --accent-cyan: #00e5ff;
+    --accent-blue: #3b82f6;
+    --accent-purple: #a855f7;
+    --accent-orange: #f97316;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #040711;
+    color: #e2e8f0;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050914;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.5);
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.88;
+    box-shadow: 0 0 14px rgba(0, 229, 255, 0.25);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 28px rgba(0, 229, 255, 0.55);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes scanline-sweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.scanline-bar {
+  animation: scanline-sweep 8s linear infinite;
+}
+
+.hud-panel {
+  background: linear-gradient(165deg, rgba(11, 18, 36, 0.86) 0%, rgba(6, 10, 22, 0.92) 100%);
+  border: 1px solid rgba(0, 229, 255, 0.18);
+  box-shadow:
+    0 10px 36px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 24px rgba(0, 229, 255, 0.04);
+  backdrop-filter: blur(16px);
+}
+
+.hud-panel-glow {
+  border-color: rgba(0, 229, 255, 0.38);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.6),
+    0 0 28px rgba(0, 229, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.neon-text-cyan {
+  text-shadow: 0 0 18px rgba(0, 229, 255, 0.55), 0 0 42px rgba(59, 130, 246, 0.35);
+}
+
+/* Display face for hero / landing headings only (falls back to sans if the web font is blocked) */
+.font-orbitron {
+  font-family: 'Orbitron', 'Space Grotesk', 'Inter', sans-serif;
+}

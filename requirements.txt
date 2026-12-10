@@ -1,0 +1,14 @@
+# FedXCollision backend / ML. Minimums as in v1, plus pyserial and pytest.
+# Exact versions used for the verified v2 run are in requirements-lock.txt.
+Flask>=3.1.0
+flask-cors>=6.0.0
+numpy>=2.0.0
+pandas>=2.2.0
+scikit-learn>=1.6.0
+torch>=2.5.0
+flwr>=1.14.0
+shap>=0.46.0
+pygame>=2.6.0
+joblib>=1.4.0
+pyserial>=3.5
+pytest>=8.0

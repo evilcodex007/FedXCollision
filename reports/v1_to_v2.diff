@@ -1,0 +1,2562 @@
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/.pytest_cache/.gitignore v2/.pytest_cache/.gitignore
+--- orig/.pytest_cache/.gitignore	1970-01-01 00:00:00.000000000 +0000
++++ v2/.pytest_cache/.gitignore	2026-12-09 17:46:00.780065062 +0000
+@@ -0,0 +1,2 @@
++# Created by pytest automatically.
++*
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/.pytest_cache/CACHEDIR.TAG v2/.pytest_cache/CACHEDIR.TAG
+--- orig/.pytest_cache/CACHEDIR.TAG	1970-01-01 00:00:00.000000000 +0000
++++ v2/.pytest_cache/CACHEDIR.TAG	2026-12-09 17:46:00.780085258 +0000
+@@ -0,0 +1,4 @@
++Signature: 8a477f597d28d172789f06886806bc55
++# This file is a cache directory tag created by pytest.
++# For information about cache directory tags, see:
++#	https://bford.info/cachedir/spec.html
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/.pytest_cache/README.md v2/.pytest_cache/README.md
+--- orig/.pytest_cache/README.md	1970-01-01 00:00:00.000000000 +0000
++++ v2/.pytest_cache/README.md	2026-12-09 17:46:00.780033163 +0000
+@@ -0,0 +1,8 @@
++# pytest cache directory #
++
++This directory contains data from the pytest's cache plugin,
++which provides the `--lf` and `--ff` options, as well as the `cache` fixture.
++
++**Do not** commit this to version control.
++
++See [the docs](https://docs.pytest.org/en/stable/how-to/cache.html) for more information.
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/.pytest_cache/v/cache/lastfailed v2/.pytest_cache/v/cache/lastfailed
+--- orig/.pytest_cache/v/cache/lastfailed	1970-01-01 00:00:00.000000000 +0000
++++ v2/.pytest_cache/v/cache/lastfailed	2026-12-09 17:47:02.445161048 +0000
+@@ -0,0 +1,3 @@
++{
++  "tests/test_shap.py::test_kernel_top_features_stable_across_sampling_seeds": true
++}
+\ No newline at end of file
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/.pytest_cache/v/cache/nodeids v2/.pytest_cache/v/cache/nodeids
+--- orig/.pytest_cache/v/cache/nodeids	1970-01-01 00:00:00.000000000 +0000
++++ v2/.pytest_cache/v/cache/nodeids	2026-12-09 17:49:49.473975212 +0000
+@@ -0,0 +1,35 @@
++[
++  "tests/test_api.py::test_bad_inputs_return_400_json",
++  "tests/test_api.py::test_feature_set_endpoints",
++  "tests/test_api.py::test_live_prediction_reports_rule_agreement",
++  "tests/test_api.py::test_system_info_and_global_shap",
++  "tests/test_dataset.py::test_generator_is_reproducible_and_balanced",
++  "tests/test_dataset.py::test_raw_state_excludes_lookahead_features",
++  "tests/test_federated.py::test_fedavg_is_sample_weighted_mean",
++  "tests/test_federated.py::test_federated_run_reports_rounds_and_learns",
++  "tests/test_federated.py::test_federated_scaler_equals_pooled_statistics",
++  "tests/test_federated.py::test_partitions_cover_training_set_without_overlap",
++  "tests/test_ml.py::test_feature_validation",
++  "tests/test_ml.py::test_hazard_miss_rate",
++  "tests/test_ml.py::test_prediction_on_dataset_row[engineered-centralized_mlp]",
++  "tests/test_ml.py::test_prediction_on_dataset_row[engineered-federated_mlp]",
++  "tests/test_ml.py::test_prediction_on_dataset_row[engineered-random_forest]",
++  "tests/test_ml.py::test_prediction_on_dataset_row[raw_state-centralized_mlp]",
++  "tests/test_ml.py::test_prediction_on_dataset_row[raw_state-federated_mlp]",
++  "tests/test_ml.py::test_prediction_on_dataset_row[raw_state-random_forest]",
++  "tests/test_ml.py::test_split_is_fixed_and_disjoint",
++  "tests/test_ml.py::test_training_without_saving_is_deterministic",
++  "tests/test_serial_bridge.py::test_bad_port_reports_error_not_connected",
++  "tests/test_serial_bridge.py::test_loopback_sends_state_changes_and_heartbeat",
++  "tests/test_serial_bridge.py::test_mapping",
++  "tests/test_shap.py::test_additivity_and_reproducibility[centralized_mlp]",
++  "tests/test_shap.py::test_additivity_and_reproducibility[federated_mlp]",
++  "tests/test_shap.py::test_additivity_and_reproducibility[random_forest]",
++  "tests/test_shap.py::test_global_importance_shape",
++  "tests/test_shap.py::test_kernel_top_features_stable_across_sampling_seeds",
++  "tests/test_shap.py::test_kernel_values_stable_across_sampling_seeds",
++  "tests/test_simulation.py::test_constant_physical_speed_on_all_segments",
++  "tests/test_simulation.py::test_each_scenario_produces_its_expected_class",
++  "tests/test_simulation.py::test_position_at_matches_stepping",
++  "tests/test_simulation.py::test_upcoming_nodes_times_consistent"
++]
+\ No newline at end of file
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/backend/app.py v2/backend/app.py
+--- orig/backend/app.py	2026-12-09 17:36:19.415625851 +0000
++++ v2/backend/app.py	2026-12-09 17:46:33.012331085 +0000
+@@ -1,7 +1,16 @@
+-"""FedXCollision Backend API (Flask + Simulation Engine + ML + Flower FL + SHAP)."""
++"""FedXCollision Backend API (Flask + Simulation Engine + ML + Flower FL + SHAP).
++
++v2 changes (see reports/ENGINEERING_REPORT.md): JSON error handling and input
++validation (400 instead of 500 on bad input), cached model loading (v1 re-read
++model files from disk ~4 times per second during simulation), federated model
++uses its own scaler, feature_set parameter (engineered / raw_state), global
++SHAP endpoint, system info endpoint, optional Arduino serial bridge, training
++lock so centralised and federated training cannot run concurrently.
++"""
+ 
+ from __future__ import annotations
+ 
++import logging
+ import os
+ import sys
+ import threading
+@@ -11,6 +20,7 @@
+ 
+ from flask import Flask, jsonify, request, send_file
+ from flask_cors import CORS
++from werkzeug.exceptions import HTTPException
+ 
+ _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ if _ROOT not in sys.path:
+@@ -21,16 +31,23 @@
+ from data.dataset_generator import (
+     DATASET_PATH,
+     FEATURE_COLUMNS,
++    FEATURE_SETS,
++    METADATA_PATH,
++    file_sha256,
+     generate_dataset,
+     load_or_generate_dataset,
+ )
+-from explainability.shap_explainer import explain_prediction, invalidate_shap_cache
++from explainability.shap_explainer import explain_global, explain_prediction, invalidate_shap_cache
+ from federated.fl_runner import (
+-    load_federated_model,
++    invalidate_federated_cache,
+     load_or_run_federated_results,
+     run_federated_training,
+ )
++from hardware.serial_bridge import bridge as arduino_bridge, map_collision_state
+ from models.ml_pipeline import (
++    MODEL_TYPES,
++    environment_info,
++    invalidate_ml_cache,
+     load_ml_artifacts,
+     predict_from_features,
+     train_centralized_models,
+@@ -45,8 +62,72 @@
+ )
+ from simulation.scenarios import SCENARIOS, build_scenario
+ 
++logging.basicConfig(level=os.environ.get("FEDX_LOG_LEVEL", "INFO"), format="%(asctime)s %(levelname)s %(name)s: %(message)s")
++log = logging.getLogger("fedx.api")
++logging.getLogger("shap").setLevel(logging.WARNING)  # KernelExplainer is very chatty at INFO
++
+ app = Flask(__name__)
+-CORS(app)
++# Local demo: the Vite dev server proxies /api, CORS is only needed for direct calls.
++CORS(app, resources={r"/api/*": {"origins": os.environ.get("FEDX_CORS_ORIGINS", "*").split(",")}})
++
++
++class BadRequest(ValueError):
++    """Client input error -> HTTP 400."""
++
++
++@app.errorhandler(ValueError)
++def _handle_value_error(exc: ValueError) -> Any:
++    return jsonify({"error": str(exc)}), 400
++
++
++@app.errorhandler(HTTPException)
++def _handle_http(exc: HTTPException) -> Any:
++    return jsonify({"error": exc.description, "status": exc.code}), exc.code
++
++
++@app.errorhandler(Exception)
++def _handle_unexpected(exc: Exception) -> Any:
++    log.exception("Unhandled error on %s", request.path)
++    return jsonify({"error": f"Internal error: {type(exc).__name__}: {exc}"}), 500
++
++
++def _num(src: Dict[str, Any], key: str, default: Any, lo: float, hi: float, cast=int) -> Any:
++    """Read a numeric parameter, clamp it to [lo, hi]; raise ValueError (-> 400) if not numeric."""
++    raw = src.get(key, default)
++    if raw is None or raw == "":
++        raw = default
++    try:
++        val = cast(raw)
++    except (TypeError, ValueError):
++        raise BadRequest(f"'{key}' must be a number, got {raw!r}") from None
++    return max(cast(lo), min(cast(hi), val))
++
++
++def _feature_set(src: Dict[str, Any]) -> str:
++    fs = str(src.get("feature_set") or "engineered")
++    if fs not in FEATURE_SETS:
++        raise BadRequest(f"feature_set must be one of {list(FEATURE_SETS)}")
++    return fs
++
++
++def _model_type(src: Dict[str, Any], default: str = "random_forest") -> str:
++    mt = str(src.get("model_type") or default)
++    if mt not in MODEL_TYPES:
++        raise BadRequest(f"model_type must be one of {list(MODEL_TYPES)}")
++    return mt
++
++
++def _json_body() -> Dict[str, Any]:
++    body = request.get_json(silent=True)
++    if body is None:
++        return {}
++    if not isinstance(body, dict):
++        raise BadRequest("Request body must be a JSON object")
++    return body
++
++
++# Only one training job (centralised or federated) at a time.
++_training_lock = threading.Lock()
+ 
+ 
+ class SimulationController:
+@@ -89,6 +170,7 @@
+         for agv in self.agvs:
+             agv.update(dt)
+         self.collision_state = evaluate_simulation_collisions(self.agvs, self.shelves)
++        arduino_bridge.set_state(map_collision_state(self.collision_state))
+ 
+         # Log newly appearing collision/potential events
+         current_keys = set()
+@@ -132,11 +214,14 @@
+             self.ml_prediction = None
+             return
+         try:
+-            custom_mlp = load_federated_model() if self.active_model == "federated_mlp" else None
+-            pred = predict_from_features(pair, model_type=self.active_model, custom_mlp=custom_mlp)
++            pred = predict_from_features(pair, model_type=self.active_model)
+             pred["agv_pair"] = [pair["agv1_id"], pair["agv2_id"]]
++            # Rule-based simulation label for the same pair, so the UI can show agreement honestly.
++            pred["rule_class"] = pair.get("predicted_rule_class")
++            pred["agrees_with_rule"] = pred["predicted_class"] == pair.get("predicted_rule_class")
+             self.ml_prediction = pred
+         except Exception:
++            log.exception("Live ML prediction failed")
+             self.ml_prediction = None
+ 
+     def get_state(self) -> Dict[str, Any]:
+@@ -166,6 +251,7 @@
+                 "agvs": [agv.to_dict() for agv in self.agvs],
+                 "collisions": self.collision_state,
+                 "ml_prediction": self.ml_prediction,
++                "hardware_warning_level": map_collision_state(self.collision_state),
+                 "event_log": list(self.event_log)[:30],
+             }
+ 
+@@ -294,8 +380,14 @@
+ 
+ @app.route("/api/simulation/control", methods=["POST"])
+ def control_simulation() -> Any:
+-    body = request.get_json(silent=True) or {}
++    body = _json_body()
+     action = body.get("action")
++    if action is not None and action not in ("start", "pause", "resume", "reset", "step", "toggle_agv"):
++        raise BadRequest(f"Unknown action '{action}'")
++    if body.get("scenario_id") is not None and body["scenario_id"] not in SCENARIOS:
++        raise BadRequest(f"Unknown scenario_id '{body['scenario_id']}'. Expected one of {list(SCENARIOS)}")
++    if body.get("active_model") is not None and body["active_model"] not in MODEL_TYPES:
++        raise BadRequest(f"active_model must be one of {list(MODEL_TYPES)}")
+ 
+     if action == "start":
+         return jsonify(sim_controller.start())
+@@ -306,15 +398,15 @@
+     if action == "reset":
+         return jsonify(sim_controller.reset())
+     if action == "step":
+-        return jsonify(sim_controller.step_once(float(body.get("dt", 0.2))))
++        return jsonify(sim_controller.step_once(_num(body, "dt", 0.2, 0.01, 2.0, float)))
+     if action == "toggle_agv":
+         return jsonify(sim_controller.toggle_agv_pause(str(body.get("agv_id", ""))))
+ 
+     return jsonify(
+         sim_controller.configure(
+             scenario_id=body.get("scenario_id"),
+-            agv_count=body.get("agv_count"),
+-            speed_multiplier=body.get("speed_multiplier"),
++            agv_count=_num(body, "agv_count", None, 1, 5) if body.get("agv_count") is not None else None,
++            speed_multiplier=_num(body, "speed_multiplier", None, 0.2, 4.0, float) if body.get("speed_multiplier") is not None else None,
+             mode=body.get("mode"),
+             active_model=body.get("active_model"),
+             auto_start=bool(body.get("auto_start", False)),
+@@ -325,11 +417,11 @@
+ @app.route("/api/dataset/summary", methods=["GET"])
+ def dataset_summary() -> Any:
+     df = load_or_generate_dataset()
+-    limit = max(10, min(200, int(request.args.get("limit", 50))))
++    limit = _num(request.args, "limit", 50, 10, 200)
+     class_filter = request.args.get("class_id")
+     filtered = df
+     if class_filter is not None and class_filter != "" and class_filter != "all":
+-        filtered = df[df["collision_type"] == int(class_filter)]
++        filtered = df[df["collision_type"] == _num(request.args, "class_id", 0, 0, 4)]
+ 
+     class_dist = [
+         {
+@@ -345,19 +437,31 @@
+         "filtered_rows": int(len(filtered)),
+         "columns": list(df.columns),
+         "feature_columns": FEATURE_COLUMNS,
++        "feature_sets": FEATURE_SETS,
+         "class_distribution": class_dist,
++        "provenance": "Synthetic, generated by the AGV kinematic simulation; labels from the rule-based labeller",
+         "preview": filtered.head(limit).to_dict(orient="records"),
+     })
+ 
+ 
+ @app.route("/api/dataset/generate", methods=["POST"])
+ def regenerate_dataset() -> Any:
+-    body = request.get_json(silent=True) or {}
+-    samples_per_class = max(50, min(1000, int(body.get("samples_per_class", 350))))
+-    seed = int(body.get("seed", 42))
+-    df = generate_dataset(samples_per_class=samples_per_class, seed=seed)
++    body = _json_body()
++    samples_per_class = _num(body, "samples_per_class", 350, 50, 1000)
++    seed = _num(body, "seed", 42, 0, 2**31 - 1)
++    if not _training_lock.acquire(blocking=False):
++        return jsonify({"error": "A training job is running; try again when it finishes"}), 409
++    try:
++        df = generate_dataset(samples_per_class=samples_per_class, seed=seed)
++    finally:
++        _training_lock.release()
++    invalidate_ml_cache()
++    invalidate_federated_cache()
++    invalidate_shap_cache()
+     return jsonify({
+         "status": "generated",
++        "models_stale": True,
++        "note": "Saved models were trained on the previous dataset. Retrain (POST /api/ml/train, /api/federated/run) before reporting results.",
+         "total_rows": int(len(df)),
+         "samples_per_class": samples_per_class,
+         "seed": seed,
+@@ -373,24 +477,31 @@
+ 
+ @app.route("/api/ml/metrics", methods=["GET"])
+ def ml_metrics() -> Any:
+-    artifacts = load_ml_artifacts()
++    artifacts = load_ml_artifacts(_feature_set(request.args))
+     return jsonify(artifacts["metrics"])
+ 
+ 
+ @app.route("/api/ml/train", methods=["POST"])
+ def ml_train() -> Any:
+-    body = request.get_json(silent=True) or {}
+-    epochs = max(5, min(80, int(body.get("epochs", 35))))
+-    seed = int(body.get("seed", 42))
+-    metrics = train_centralized_models(epochs=epochs, seed=seed)
++    body = _json_body()
++    epochs = _num(body, "epochs", 35, 5, 80)
++    seed = _num(body, "seed", 42, 0, 2**31 - 1)
++    feature_set = _feature_set(body)
++    if not _training_lock.acquire(blocking=False):
++        return jsonify({"error": "A training job is already running"}), 409
++    try:
++        metrics = train_centralized_models(epochs=epochs, seed=seed, feature_set=feature_set)
++    finally:
++        _training_lock.release()
+     invalidate_shap_cache()
+     return jsonify(metrics)
+ 
+ 
+ @app.route("/api/ml/predict", methods=["POST"])
+ def ml_predict() -> Any:
+-    body = request.get_json(silent=True) or {}
+-    model_type = body.get("model_type", "random_forest")
++    body = _json_body()
++    model_type = _model_type(body)
++    feature_set = _feature_set(body)
+     features = body.get("features")
+     if features is None:
+         state = sim_controller.get_state()
+@@ -398,34 +509,39 @@
+         if not pairs:
+             return jsonify({"error": "No active AGV pairs in current simulation"}), 400
+         features = pairs[0]
+-    custom_mlp = load_federated_model() if model_type == "federated_mlp" else None
+-    return jsonify(predict_from_features(features, model_type=model_type, custom_mlp=custom_mlp))
++    return jsonify(predict_from_features(features, model_type=model_type, feature_set=feature_set))
+ 
+ 
+ @app.route("/api/federated/results", methods=["GET"])
+ def federated_results() -> Any:
+     with _fl_lock:
+         status_copy = dict(_fl_status)
+-    results = load_or_run_federated_results()
++    results = load_or_run_federated_results(_feature_set(request.args))
+     return jsonify({"job": status_copy, "results": results})
+ 
+ 
+ @app.route("/api/federated/run", methods=["POST"])
+ def federated_run() -> Any:
+-    body = request.get_json(silent=True) or {}
+-    rounds = max(1, min(25, int(body.get("rounds", 8))))
+-    local_epochs = max(1, min(15, int(body.get("local_epochs", 4))))
+-    distribution = str(body.get("distribution", "iid"))
+-    seed = int(body.get("seed", 42))
++    body = _json_body()
++    rounds = _num(body, "rounds", 8, 1, 25)
++    local_epochs = _num(body, "local_epochs", 4, 1, 15)
++    distribution = str(body.get("distribution", "iid")).lower()
++    if distribution not in ("iid", "non-iid", "non_iid", "noniid"):
++        raise BadRequest("distribution must be 'iid' or 'non-iid'")
++    seed = _num(body, "seed", 42, 0, 2**31 - 1)
++    feature_set = _feature_set(body)
+ 
+     with _fl_lock:
+         if _fl_status["status"] == "running":
+             return jsonify({"error": "Federated training is already running", "job": _fl_status}), 409
++        if not _training_lock.acquire(blocking=False):
++            return jsonify({"error": "Centralised training is running; try again when it finishes"}), 409
+         _fl_status.update({
+             "status": "running",
+             "current_round": 0,
+             "total_rounds": rounds,
+             "distribution": distribution,
++            "feature_set": feature_set,
+             "live_rounds": [],
+             "error": None,
+         })
+@@ -443,30 +559,36 @@
+                 distribution=distribution,
+                 seed=seed,
+                 progress_callback=_on_round,
++                feature_set=feature_set,
+             )
+             invalidate_shap_cache()
+             with _fl_lock:
+                 _fl_status["status"] = "completed"
+         except Exception as exc:
++            log.exception("Federated training failed")
+             with _fl_lock:
+                 _fl_status["status"] = "error"
+                 _fl_status["error"] = str(exc)
++        finally:
++            _training_lock.release()
+ 
+     threading.Thread(target=_worker, daemon=True).start()
+-    return jsonify({"status": "started", "rounds": rounds, "distribution": distribution})
++    return jsonify({"status": "started", "rounds": rounds, "distribution": distribution, "feature_set": feature_set})
+ 
+ 
+ @app.route("/api/explain/live", methods=["GET", "POST"])
+ def explain_live() -> Any:
+-    body = request.get_json(silent=True) or {}
+-    model_type = request.args.get("model_type") or body.get("model_type") or "random_forest"
++    body = _json_body()
++    params = {**body, **request.args.to_dict()}
++    model_type = _model_type(params)
++    feature_set = _feature_set(params)
+     sample_index = request.args.get("sample_index")
+ 
+     if sample_index is not None and sample_index != "":
+         df = load_or_generate_dataset()
+-        idx = max(0, min(len(df) - 1, int(sample_index)))
++        idx = _num(request.args, "sample_index", 0, 0, len(df) - 1)
+         row = df.iloc[idx].to_dict()
+-        explanation = explain_prediction(row, model_type=model_type)
++        explanation = explain_prediction(row, model_type=model_type, feature_set=feature_set)
+         explanation["source"] = f"dataset_row_{idx}"
+         explanation["ground_truth_class"] = int(row["collision_type"])
+         explanation["ground_truth_label"] = str(row["collision_label"])
+@@ -490,13 +612,82 @@
+     else:
+         source = "custom_input"
+ 
+-    explanation = explain_prediction(features, model_type=model_type)
++    explanation = explain_prediction(features, model_type=model_type, feature_set=feature_set)
+     explanation["source"] = source
+     return jsonify(explanation)
+ 
+ 
++@app.route("/api/explain/global", methods=["GET"])
++def explain_global_route() -> Any:
++    """Mean |SHAP| per feature on held-out test rows (cached after first call)."""
++    model_type = _model_type(request.args)
++    feature_set = _feature_set(request.args)
++    n_rows = _num(request.args, "n_rows", 100, 10, 350)
++    return jsonify(explain_global(model_type=model_type, feature_set=feature_set, n_rows=n_rows))
++
++
++@app.route("/api/system/info", methods=["GET"])
++def system_info() -> Any:
++    """Versions, dataset provenance and whether saved models match the current dataset."""
++    load_or_generate_dataset()
++    dataset_sha = file_sha256(DATASET_PATH)
++    meta = None
++    if os.path.exists(METADATA_PATH):
++        import json as _json
++        with open(METADATA_PATH, "r", encoding="utf-8") as f:
++            meta = _json.load(f)
++    models = {}
++    for fs in FEATURE_SETS:
++        try:
++            m = load_ml_artifacts(fs)["metrics"]
++            trained_on = m.get("run_config", {}).get("dataset_sha256")
++            models[fs] = {"trained_at_utc": m.get("run_config", {}).get("trained_at_utc"), "matches_current_dataset": trained_on == dataset_sha}
++        except Exception as exc:  # pragma: no cover
++            models[fs] = {"error": str(exc)}
++    return jsonify({
++        "project": "FedXCollision: An Explainable Federated Learning Framework for Industrial Collision Classification in Industry 4.0",
++        "environment": environment_info(),
++        "dataset": {"path": os.path.basename(DATASET_PATH), "sha256": dataset_sha, "metadata": meta},
++        "models": models,
++        "hardware": arduino_bridge.status(),
++    })
++
++
++@app.route("/api/hardware/status", methods=["GET"])
++def hardware_status() -> Any:
++    return jsonify({**arduino_bridge.status(), "available_ports": arduino_bridge.list_ports()})
++
++
++@app.route("/api/hardware/connect", methods=["POST"])
++def hardware_connect() -> Any:
++    body = _json_body()
++    port = body.get("port")
++    if not port:
++        raise BadRequest("'port' is required, e.g. {\"port\": \"COM3\"}")
++    baud = _num(body, "baud", 9600, 1200, 115200)
++    status = arduino_bridge.connect(str(port), baud)
++    return jsonify(status), (200 if status["connected"] else 502)
++
++
++@app.route("/api/hardware/disconnect", methods=["POST"])
++def hardware_disconnect() -> Any:
++    return jsonify(arduino_bridge.disconnect())
++
++
++@app.route("/api/hardware/test", methods=["POST"])
++def hardware_test() -> Any:
++    """Manually push SAFE / WARNING / DANGER / AUTO (overwritten by the next simulation step if running)."""
++    body = _json_body()
++    arduino_bridge.set_state(str(body.get("state", "")))
++    return jsonify(arduino_bridge.status())
++
++
+ if __name__ == "__main__":
+     # Warm up ML & FL artifacts on startup
+     load_ml_artifacts()
+     load_or_run_federated_results()
+-    app.run(host="127.0.0.1", port=5000, debug=False, threaded=True)
++    _port = os.environ.get("FEDX_SERIAL_PORT")
++    if _port:
++        log.info("FEDX_SERIAL_PORT=%s: connecting Arduino bridge", _port)
++        arduino_bridge.connect(_port)
++    app.run(host="127.0.0.1", port=int(os.environ.get("FEDX_API_PORT", "5000")), debug=False, threaded=True)
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/backend/verify_all.py v2/backend/verify_all.py
+--- orig/backend/verify_all.py	2026-12-09 17:36:19.527232768 +0000
++++ v2/backend/verify_all.py	1970-01-01 00:00:00.000000000 +0000
+@@ -1,86 +0,0 @@
+-"""End-to-end verification tests for FedXCollision backend, simulation, ML, FL, and SHAP."""
+-
+-from __future__ import annotations
+-
+-import os
+-import sys
+-
+-_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+-if _ROOT not in sys.path:
+-    sys.path.insert(0, _ROOT)
+-
+-from backend.app import app
+-from simulation.scenarios import build_scenario
+-from simulation.collision import evaluate_simulation_collisions
+-
+-
+-def test_scenarios_and_collisions() -> None:
+-    expected = {
+-        "normal": 0,
+-        "head_on": 1,
+-        "cross": 2,
+-        "node_occupancy": 3,
+-        "shelf_occupancy": 4,
+-    }
+-    for sc_id, exp_cls in expected.items():
+-        agvs, shelves = build_scenario(sc_id, agv_count=3)
+-        detected = set()
+-        for step in range(25):
+-            res = evaluate_simulation_collisions(agvs, shelves)
+-            detected.add(res["dominant_class"])
+-            for agv in agvs:
+-                agv.update(0.15)
+-        assert exp_cls in detected, f"Scenario {sc_id} expected class {exp_cls}, observed {detected}"
+-    print("[PASS] All 5 collision scenario classes verified")
+-
+-
+-def test_flask_api() -> None:
+-    client = app.test_client()
+-
+-    r = client.get("/api/health")
+-    assert r.status_code == 200 and r.get_json()["status"] == "ok"
+-
+-    r = client.get("/api/simulation/scenarios")
+-    assert r.status_code == 200 and len(r.get_json()["scenarios"]) == 6
+-
+-    r = client.post("/api/simulation/control", json={"scenario_id": "cross", "agv_count": 4, "speed_multiplier": 1.5})
+-    assert r.status_code == 200
+-    st = r.get_json()
+-    assert st["simulation"]["agv_count"] == 4
+-    assert st["simulation"]["scenario_id"] == "cross"
+-
+-    r = client.post("/api/simulation/control", json={"action": "step", "dt": 0.4})
+-    assert r.status_code == 200 and r.get_json()["simulation"]["tick"] >= 1
+-
+-    r = client.get("/api/dataset/summary?limit=10")
+-    assert r.status_code == 200 and r.get_json()["total_rows"] >= 1750
+-
+-    r = client.get("/api/ml/metrics")
+-    assert r.status_code == 200
+-    ml = r.get_json()
+-    assert ml["random_forest"]["accuracy"] > 0.9
+-    assert ml["centralized_mlp"]["accuracy"] > 0.9
+-
+-    r = client.post("/api/ml/predict", json={"model_type": "federated_mlp"})
+-    assert r.status_code == 200 and "predicted_label" in r.get_json()
+-
+-    r = client.get("/api/federated/results")
+-    assert r.status_code == 200
+-    fl = r.get_json()["results"]
+-    assert fl["client_count"] == 3 and len(fl["clients"]) == 3
+-
+-    for mtype in ("random_forest", "centralized_mlp", "federated_mlp"):
+-        r = client.get(f"/api/explain/live?model_type={mtype}")
+-        assert r.status_code == 200
+-        exp = r.get_json()
+-        assert len(exp["top_features"]) == 10
+-
+-    # Reset back to clean default state
+-    client.post("/api/simulation/control", json={"scenario_id": "normal", "agv_count": 3, "speed_multiplier": 1.0})
+-    client.post("/api/simulation/control", json={"action": "reset"})
+-    print("[PASS] All Flask REST endpoints (Simulation, Dataset, ML, FL, SHAP) verified")
+-
+-
+-if __name__ == "__main__":
+-    test_scenarios_and_collisions()
+-    test_flask_api()
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/data/dataset_generator.py v2/data/dataset_generator.py
+--- orig/data/dataset_generator.py	2026-12-09 17:36:19.420684809 +0000
++++ v2/data/dataset_generator.py	2026-12-09 17:40:35.055385824 +0000
+@@ -6,6 +6,8 @@
+ 
+ from __future__ import annotations
+ 
++import hashlib
++import json
+ import os
+ from typing import Dict, List, Any, Tuple
+ import numpy as np
+@@ -45,6 +47,33 @@
+ 
+ TARGET_COLUMN = "collision_type"
+ 
++# Raw-state variant (v2): instantaneous AGV state only, no look-ahead features.
++# The rule labeller reads look-ahead quantities (future distance, arrival
++# overlap, shelf look-ahead) that are NOT in this set, so a model trained on it
++# must learn the look-ahead itself rather than re-reading the rule's inputs.
++RAW_STATE_COLUMNS: List[str] = [
++    "agv1_x", "agv1_y", "agv1_vx", "agv1_vy",
++    "agv1_next_x", "agv1_next_y", "agv1_next2_x", "agv1_next2_y",
++    "agv2_x", "agv2_y", "agv2_vx", "agv2_vy",
++    "agv2_next_x", "agv2_next_y", "agv2_next2_x", "agv2_next2_y",
++]
++
++FEATURE_SETS: Dict[str, List[str]] = {
++    "engineered": FEATURE_COLUMNS,
++    "raw_state": RAW_STATE_COLUMNS,
++}
++
++GENERATOR_VERSION = "2.0 (constant-speed kinematics, raw-state columns)"
++METADATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "collision_dataset.meta.json")
++
++
++def file_sha256(path: str) -> str:
++    h = hashlib.sha256()
++    with open(path, "rb") as f:
++        for chunk in iter(lambda: f.read(1 << 16), b""):
++            h.update(chunk)
++    return h.hexdigest()
++
+ 
+ def _build_pair_for_class(target_cls: int, rng: np.random.Generator) -> Tuple[AGV, AGV, float, str]:
+     """Create a realistic pair of AGVs and evaluation time t targeting a specific scenario archetype."""
+@@ -183,18 +212,38 @@
+             rows.append(row)
+             counts[cls_id] += 1
+ 
++    if any(counts[c] < samples_per_class for c in range(5)):
++        raise RuntimeError(f"Generator hit max_attempts={max_attempts} before filling all classes: {counts}")
++
+     df = pd.DataFrame(rows)
+     # Shuffle deterministically
+     df = df.sample(frac=1.0, random_state=seed).reset_index(drop=True)
+     os.makedirs(os.path.dirname(save_path), exist_ok=True)
+-    df.to_csv(save_path, index=False)
++    tmp = save_path + ".tmp"
++    df.to_csv(tmp, index=False, lineterminator="\n")  # identical bytes on Windows and Linux
++    os.replace(tmp, save_path)
++
++    meta = {
++        "generator_version": GENERATOR_VERSION,
++        "seed": seed,
++        "samples_per_class": samples_per_class,
++        "rows": int(len(df)),
++        "attempts": attempts,
++        "class_counts": {COLLISION_LABELS[c]: counts[c] for c in range(5)},
++        "label_source": "rule-based simulation labeller simulation.collision.classify_pair_conflict",
++        "provenance": "Synthetic: generated by AGV kinematic simulation (no real-world data)",
++        "sha256": file_sha256(save_path),
++    }
++    meta_path = os.path.splitext(save_path)[0] + ".meta.json"
++    with open(meta_path, "w", encoding="utf-8") as f:
++        json.dump(meta, f, indent=2)
+     return df
+ 
+ 
+ def load_or_generate_dataset(seed: int = 42, samples_per_class: int = 350) -> pd.DataFrame:
+     if os.path.exists(DATASET_PATH):
+         df = pd.read_csv(DATASET_PATH)
+-        if len(df) >= 200 and all(col in df.columns for col in FEATURE_COLUMNS + [TARGET_COLUMN]):
++        if len(df) >= 200 and all(col in df.columns for col in FEATURE_COLUMNS + RAW_STATE_COLUMNS + [TARGET_COLUMN]):
+             return df
+     return generate_dataset(samples_per_class=samples_per_class, seed=seed)
+ 
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/explainability/shap_explainer.py v2/explainability/shap_explainer.py
+--- orig/explainability/shap_explainer.py	2026-12-09 17:36:19.436389077 +0000
++++ v2/explainability/shap_explainer.py	2026-12-09 17:46:53.955248440 +0000
+@@ -1,134 +1,220 @@
+ """SHAP Explainable AI module for FedXCollision models.
+ 
+-Supports real SHAP explanations for:
+-- Random Forest (`shap.TreeExplainer`)
+-- Centralized PyTorch MLP & Federated Global PyTorch MLP (`shap.KernelExplainer`)
++- Random Forest: `shap.TreeExplainer` (exact for tree ensembles).
++- Centralised and federated PyTorch MLPs: `shap.KernelExplainer` on the full
++  pipeline (raw features -> scaler -> MLP -> softmax), so attributions are in
++  terms of the raw feature values the operator sees.
++
++v2 changes (see reports/ENGINEERING_REPORT.md):
++- KernelSHAP used nsamples=80 for 20 features; two runs on the same input gave
++  different top-5 features. Now nsamples=3000 (configurable) with a fixed random
++  seed: attributions move by < 0.02 between sampling seeds (at 1000 samples the
++  automatic L1 feature selection still dropped features at random), and a fixed
++  seed makes each explanation exactly reproducible.
++- Background = k-means summary of the TRAINING split only (v1 used every 50th
++  row of the whole dataset, including test rows).
++- Federated MLP is explained with the federated scaler (v1 used the centralised one).
++- Feature-set aware (engineered / raw_state) and input validation.
++- Global explanation (mean |SHAP| per feature over held-out test rows).
++
++SHAP values are feature attributions for a model's output. They do not show
++that a feature causes a collision.
+ """
+ 
+ from __future__ import annotations
+ 
+-from typing import Any, Dict, List, Optional
++import threading
++from typing import Any, Dict, List
++
+ import numpy as np
+ import shap
+ import torch
+ 
+-from data.dataset_generator import FEATURE_COLUMNS, load_or_generate_dataset
+-from federated.fl_runner import load_federated_model
+-from models.ml_pipeline import load_ml_artifacts
++from federated.fl_runner import load_federated_bundle
++from models.ml_pipeline import (
++    MODEL_TYPES,
++    NUM_CLASSES,
++    check_feature_set,
++    feature_vector,
++    load_ml_artifacts,
++    load_split,
++)
+ from simulation.collision import COLLISION_LABELS
+ 
++KERNEL_NSAMPLES = 3000
++KERNEL_BACKGROUND_K = 20
++SHAP_SEED = 0
++
+ _EXPLAINER_CACHE: Dict[str, Any] = {}
++_GLOBAL_CACHE: Dict[str, Any] = {}
++_LOCK = threading.RLock()
+ 
+ 
+-def _get_background_sample(n_bg: int = 40) -> np.ndarray:
+-    df = load_or_generate_dataset()
+-    X = df[FEATURE_COLUMNS].to_numpy(dtype=np.float32)
+-    step = max(1, len(X) // n_bg)
+-    return X[::step][:n_bg]
++def _background(feature_set: str) -> Any:
++    X_train, _, _, _ = load_split(feature_set)
++    return shap.kmeans(X_train, KERNEL_BACKGROUND_K)
+ 
+ 
+-def _extract_class_shap_values(shap_vals: Any, pred_cls: int) -> np.ndarray:
+-    """Normalize SHAP output across TreeExplainer/KernelExplainer return shapes."""
++def _extract_class_shap_values(shap_vals: Any, pred_cls: int, row: int = 0) -> np.ndarray:
++    """Normalise SHAP output across explainer return shapes to (n_features,)."""
+     if isinstance(shap_vals, list):
+         arr = np.asarray(shap_vals[pred_cls])
+-        return arr[0] if arr.ndim == 2 else arr
++        return arr[row] if arr.ndim == 2 else arr
+     arr = np.asarray(shap_vals)
+-    if arr.ndim == 3:
+-        # Shape: (n_samples, n_features, n_classes)
+-        return arr[0, :, pred_cls]
++    if arr.ndim == 3:  # (n_samples, n_features, n_classes)
++        return arr[row, :, pred_cls]
+     if arr.ndim == 2:
+-        return arr[0]
++        return arr[row]
+     return arr
+ 
+ 
+ def _extract_base_value(expected_value: Any, pred_cls: int) -> float:
+     if isinstance(expected_value, (list, np.ndarray)):
+         arr = np.asarray(expected_value).flatten()
+-        if pred_cls < len(arr):
+-            return float(arr[pred_cls])
+-        return float(arr[0])
++        return float(arr[pred_cls]) if pred_cls < len(arr) else float(arr[0])
+     return float(expected_value)
+ 
+ 
++def _model_and_predict_fn(model_type: str, feature_set: str):
++    """Return (predict_proba_fn over RAW features, explainer method label)."""
++    if model_type == "federated_mlp":
++        fb = load_federated_bundle(feature_set)
++        mlp, scaler = fb["model"], fb["scaler"]
++        method = "KernelExplainer (Federated Global MLP, federated scaler)"
++    else:
++        art = load_ml_artifacts(feature_set)
++        mlp, scaler = art["mlp"], art["scaler"]
++        method = "KernelExplainer (Centralised PyTorch MLP)"
++    mlp.eval()
++
++    def predict_fn(x_raw: np.ndarray) -> np.ndarray:
++        x_s = scaler.transform(np.asarray(x_raw, dtype=np.float32))
++        with torch.no_grad():
++            return torch.softmax(mlp(torch.tensor(x_s, dtype=torch.float32)), dim=1).numpy()
++
++    return predict_fn, method
++
++
++def _get_explainer(model_type: str, feature_set: str):
++    key = f"{model_type}:{feature_set}"
++    with _LOCK:
++        if key in _EXPLAINER_CACHE:
++            return _EXPLAINER_CACHE[key]
++        if model_type == "random_forest":
++            rf = load_ml_artifacts(feature_set)["rf"]
++            entry = (shap.TreeExplainer(rf), rf.predict_proba, "TreeExplainer (exact Random Forest SHAP)")
++        else:
++            predict_fn, method = _model_and_predict_fn(model_type, feature_set)
++            entry = (shap.KernelExplainer(predict_fn, _background(feature_set)), predict_fn, method)
++        _EXPLAINER_CACHE[key] = entry
++        return entry
++
++
++def _shap_values(explainer: Any, model_type: str, X: np.ndarray, nsamples: int) -> Any:
++    if model_type == "random_forest":
++        return explainer.shap_values(X)
++    np.random.seed(SHAP_SEED)  # KernelExplainer samples coalitions with np.random
++    return explainer.shap_values(X, nsamples=nsamples, silent=True)
++
++
+ def explain_prediction(
+     feature_row: Dict[str, Any],
+     model_type: str = "random_forest",
+     top_k: int = 10,
++    feature_set: str = "engineered",
++    nsamples: int = KERNEL_NSAMPLES,
+ ) -> Dict[str, Any]:
+-    """Compute genuine SHAP feature contributions for a single simulation observation."""
+-    artifacts = load_ml_artifacts()
+-    vec = np.array([[float(feature_row[col]) for col in FEATURE_COLUMNS]], dtype=np.float32)
+-
+-    if model_type == "random_forest":
+-        rf = artifacts["rf"]
+-        probs = rf.predict_proba(vec)[0]
+-        pred_cls = int(np.argmax(probs))
+-
+-        if "rf_explainer" not in _EXPLAINER_CACHE:
+-            _EXPLAINER_CACHE["rf_explainer"] = shap.TreeExplainer(rf)
+-        explainer = _EXPLAINER_CACHE["rf_explainer"]
+-        sv = explainer.shap_values(vec)
+-        cls_sv = _extract_class_shap_values(sv, pred_cls)
+-        base_val = _extract_base_value(explainer.expected_value, pred_cls)
+-        method = "TreeExplainer (Exact Random Forest SHAP)"
+-    else:
+-        scaler = artifacts["scaler"]
+-        if model_type == "federated_mlp":
+-            mlp = load_federated_model()
+-            cache_key = "fed_mlp_explainer"
+-            method = "KernelExplainer (Federated Global MLP)"
+-        else:
+-            mlp = artifacts["mlp"]
+-            cache_key = "cent_mlp_explainer"
+-            method = "KernelExplainer (Centralized PyTorch MLP)"
+-
+-        mlp.eval()
+-        scaled_vec = scaler.transform(vec)
+-        with torch.no_grad():
+-            probs = torch.softmax(mlp(torch.tensor(scaled_vec, dtype=torch.float32)), dim=1)[0].numpy()
+-        pred_cls = int(np.argmax(probs))
+-
+-        def predict_fn(x_raw: np.ndarray) -> np.ndarray:
+-            x_s = scaler.transform(np.asarray(x_raw, dtype=np.float32))
+-            with torch.no_grad():
+-                logits = mlp(torch.tensor(x_s, dtype=torch.float32))
+-                return torch.softmax(logits, dim=1).numpy()
+-
+-        # Re-create explainer for federated_mlp if model weights may have updated
+-        if model_type == "federated_mlp" or cache_key not in _EXPLAINER_CACHE:
+-            bg = _get_background_sample(35)
+-            _EXPLAINER_CACHE[cache_key] = shap.KernelExplainer(predict_fn, bg)
+-
+-        explainer = _EXPLAINER_CACHE[cache_key]
+-        sv = explainer.shap_values(vec, nsamples=80, silent=True)
+-        cls_sv = _extract_class_shap_values(sv, pred_cls)
+-        base_val = _extract_base_value(explainer.expected_value, pred_cls)
++    """Compute SHAP feature contributions for one observation, for the predicted class."""
++    if model_type not in MODEL_TYPES:
++        raise ValueError(f"Unknown model_type '{model_type}'. Expected one of {list(MODEL_TYPES)}")
++    cols = check_feature_set(feature_set)
++    vec = feature_vector(feature_row, cols)
++
++    explainer, predict_fn, method = _get_explainer(model_type, feature_set)
++    probs = np.asarray(predict_fn(vec))[0]
++    pred_cls = int(np.argmax(probs))
++    sv = _shap_values(explainer, model_type, vec, nsamples)
++    cls_sv = _extract_class_shap_values(sv, pred_cls)
++    base_val = _extract_base_value(explainer.expected_value, pred_cls)
+ 
+     contributions: List[Dict[str, Any]] = []
+-    for idx, col in enumerate(FEATURE_COLUMNS):
+-        shap_v = float(cls_sv[idx])
++    for idx, col in enumerate(cols):
++        v = float(cls_sv[idx])
+         contributions.append({
+             "feature": col,
+             "value": round(float(vec[0, idx]), 4),
+-            "shap_value": round(shap_v, 5),
+-            "abs_shap": round(abs(shap_v), 5),
+-            "direction": "positive" if shap_v >= 0 else "negative",
++            "shap_value": round(v, 5),
++            "abs_shap": round(abs(v), 5),
++            "direction": "positive" if v >= 0 else "negative",
+         })
+-
+     contributions.sort(key=lambda x: x["abs_shap"], reverse=True)
+ 
++    shap_sum = float(np.sum(cls_sv))
+     return {
+         "model_type": model_type,
++        "feature_set": feature_set,
+         "explainer_method": method,
++        "nsamples": None if model_type == "random_forest" else nsamples,
+         "predicted_class": pred_cls,
+         "predicted_label": COLLISION_LABELS[pred_cls],
+         "confidence": round(float(probs[pred_cls]), 4),
+         "base_value": round(base_val, 4),
+-        "probabilities": {COLLISION_LABELS[i]: round(float(probs[i]), 4) for i in range(5)},
++        # base_value + sum(shap) should equal the predicted-class probability (SHAP local accuracy)
++        "additivity_check": round(base_val + shap_sum - float(probs[pred_cls]), 5),
++        "probabilities": {COLLISION_LABELS[i]: round(float(probs[i]), 4) for i in range(NUM_CLASSES)},
+         "top_features": contributions[:top_k],
+         "all_features": contributions,
++        "interpretation_note": "Feature attribution for this model's output; not evidence of causation.",
+     }
+ 
+ 
++def explain_global(
++    model_type: str = "random_forest",
++    feature_set: str = "engineered",
++    n_rows: int = 100,
++    nsamples: int = 1000,
++) -> Dict[str, Any]:
++    """Mean |SHAP| per feature (over all classes) on held-out test rows."""
++    if model_type not in MODEL_TYPES:
++        raise ValueError(f"Unknown model_type '{model_type}'. Expected one of {list(MODEL_TYPES)}")
++    cols = check_feature_set(feature_set)
++    key = f"{model_type}:{feature_set}:{n_rows}:{nsamples}"
++    with _LOCK:
++        if key in _GLOBAL_CACHE:
++            return _GLOBAL_CACHE[key]
++        _, X_test, _, y_test = load_split(feature_set)
++        rng = np.random.default_rng(SHAP_SEED)
++        idx = np.sort(rng.choice(len(X_test), size=min(n_rows, len(X_test)), replace=False))
++        X = X_test[idx]
++        explainer, _, method = _get_explainer(model_type, feature_set)
++        sv = _shap_values(explainer, model_type, X, nsamples)
++        if isinstance(sv, list):
++            arr = np.stack([np.asarray(s) for s in sv], axis=-1)  # (n, f, c)
++        else:
++            arr = np.asarray(sv)
++        mean_abs_by_class = np.abs(arr).mean(axis=0)  # (f, c)
++        overall = mean_abs_by_class.mean(axis=1)
++        order = np.argsort(-overall)
++        out = {
++            "model_type": model_type,
++            "feature_set": feature_set,
++            "explainer_method": method,
++            "rows_explained": int(len(X)),
++            "source": "held-out test split",
++            "global_importance": [
++                {
++                    "feature": cols[i],
++                    "mean_abs_shap": round(float(overall[i]), 5),
++                    "by_class": {COLLISION_LABELS[c]: round(float(mean_abs_by_class[i, c]), 5) for c in range(NUM_CLASSES)},
++                }
++                for i in order
++            ],
++        }
++        _GLOBAL_CACHE[key] = out
++        return out
++
++
+ def invalidate_shap_cache() -> None:
+-    _EXPLAINER_CACHE.clear()
++    with _LOCK:
++        _EXPLAINER_CACHE.clear()
++        _GLOBAL_CACHE.clear()
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/federated/fl_runner.py v2/federated/fl_runner.py
+--- orig/federated/fl_runner.py	2026-12-09 17:36:19.432815086 +0000
++++ v2/federated/fl_runner.py	2026-12-09 17:42:37.076322648 +0000
+@@ -1,22 +1,38 @@
+ """Three-client Federated Learning pipeline with Flower FedAvg and PyTorch MLP.
+ 
+-Simulates three independent industrial warehouses:
+-- Client 1: Warehouse A
+-- Client 2: Warehouse B
+-- Client 3: Warehouse C
+-
+-Supports both IID and Non-IID (Dirichlet / class-skewed) data partitioning,
+-multi-round FedAvg aggregation via Flower's `FedAvg` strategy and `NumPyClient`,
+-and comparison against centralized baseline metrics.
++Simulates three industrial warehouses (Warehouse A, B, C) as in-process Flower
++`NumPyClient`s. Aggregation uses Flower's `FedAvg.aggregate_fit` (sample-count
++weighted parameter averaging) and `FedAvg.aggregate_evaluate`.
++
++What this is: a single-process simulation of FedAvg. Real local training runs
++on each client's partition and real parameter averaging is performed, but there
++is no network transport, no separate client processes, no secure aggregation
++and no differential privacy.
++
++v2 changes (see reports/ENGINEERING_REPORT.md):
++- Federated feature scaling: each client shares only (count, sum, sum of squares)
++  of its local features; the server derives the global mean/std. v1 reused the
++  centralised scaler, which was fitted on the pooled training data (a centralised
++  step the federated setting is meant to avoid) and broke if the centralised
++  model was retrained.
++- Each client validates on its own local validation split. v1 gave every client
++  a copy of the global test set.
++- Federated evaluation is aggregated through Flower (`aggregate_evaluate`).
++- The held-out global test split is identical to the centralised one
++  (DATA_SPLIT_SEED), so the federated vs centralised comparison is like-for-like.
++- Federated model and scaler saved together, atomically, per feature set.
+ """
+ 
+ from __future__ import annotations
+ 
+ import json
+ import os
++import threading
+ from collections import OrderedDict
++from datetime import datetime, timezone
+ from typing import Any, Callable, Dict, List, Optional, Tuple
+ 
++import joblib
+ import numpy as np
+ import torch
+ import torch.nn as nn
+@@ -42,19 +58,39 @@
+ from flwr.server.client_proxy import ClientProxy
+ from flwr.server.strategy import FedAvg
+ 
+-from data.dataset_generator import FEATURE_COLUMNS, TARGET_COLUMN, load_or_generate_dataset
++from data.dataset_generator import FEATURE_SETS
+ from models.ml_pipeline import (
+     ARTIFACTS_DIR,
++    DATA_SPLIT_SEED,
++    NUM_CLASSES,
+     CollisionMLP,
++    artifact_paths,
++    atomic_joblib_dump,
++    atomic_json_dump,
++    atomic_torch_save,
++    check_feature_set,
+     compute_classification_metrics,
+-    load_ml_artifacts,
++    environment_info,
++    load_split,
+ )
+ from simulation.collision import COLLISION_LABELS
+ 
+-FL_MODEL_PATH = os.path.join(ARTIFACTS_DIR, "mlp_federated.pt")
+-FL_RESULTS_PATH = os.path.join(ARTIFACTS_DIR, "fl_results.json")
+-
+ WAREHOUSE_NAMES = ["Warehouse A", "Warehouse B", "Warehouse C"]
++LOCAL_VAL_FRACTION = 0.15
++
++
++def fl_paths(feature_set: str = "engineered") -> Dict[str, str]:
++    sfx = "" if feature_set == "engineered" else f"_{feature_set}"
++    return {
++        "model": os.path.join(ARTIFACTS_DIR, f"mlp_federated{sfx}.pt"),
++        "scaler": os.path.join(ARTIFACTS_DIR, f"fl_scaler{sfx}.joblib"),
++        "results": os.path.join(ARTIFACTS_DIR, f"fl_results{sfx}.json"),
++    }
++
++
++# Backwards-compatible constants (engineered feature set)
++FL_MODEL_PATH = fl_paths()["model"]
++FL_RESULTS_PATH = fl_paths()["results"]
+ 
+ 
+ def _get_parameters(model: nn.Module) -> List[np.ndarray]:
+@@ -73,36 +109,36 @@
+     distribution: str = "iid",
+     seed: int = 42,
+ ) -> List[Tuple[np.ndarray, np.ndarray]]:
+-    """Split training data across 3 warehouse clients (IID or Non-IID)."""
++    """Split training data across 3 warehouse clients (IID or label-skewed Non-IID)."""
+     rng = np.random.default_rng(seed)
+     n_clients = 3
+ 
+     if distribution.lower() == "iid":
+-        # Stratified-like balanced shuffle split
+         client_indices: List[List[int]] = [[] for _ in range(n_clients)]
+-        for cls_id in range(5):
++        for cls_id in range(NUM_CLASSES):
+             cls_idx = np.where(y_train == cls_id)[0]
+             rng.shuffle(cls_idx)
+             splits = np.array_split(cls_idx, n_clients)
+             for cid in range(n_clients):
+                 client_indices[cid].extend(splits[cid].tolist())
+-        return [
+-            (X_train[np.array(idxs)], y_train[np.array(idxs)])
+-            for idxs in client_indices
+-        ]
++        result = []
++        for idxs in client_indices:
++            arr = np.array(idxs, dtype=np.int64)
++            rng.shuffle(arr)
++            result.append((X_train[arr], y_train[arr]))
++        return result
+ 
+-    # Non-IID: Dirichlet-style + warehouse specialization (each warehouse sees skewed collision profiles)
+-    # Ensure every client still has non-empty data and at least minor exposure across classes
++    # Non-IID: fixed label-skew profile per warehouse (column-normalised shares).
++    # Every client keeps some samples of every class (moderate skew, not pathological).
+     proportions = np.array([
+         [0.45, 0.55, 0.15, 0.15, 0.20],  # Warehouse A: heavy No Collision & Head-on aisles
+         [0.30, 0.20, 0.60, 0.25, 0.25],  # Warehouse B: heavy Cross Junction traffic
+-        [0.25, 0.25, 0.25, 0.60, 0.55],  # Warehouse C: heavy Node Occupancy & Rack Encroachment
++        [0.25, 0.25, 0.25, 0.60, 0.55],  # Warehouse C: heavy Node Occupancy & Shelf Occupancy
+     ])
+-    # Normalize columns to sum to 1
+     proportions = proportions / proportions.sum(axis=0, keepdims=True)
+ 
+     client_indices = [[] for _ in range(n_clients)]
+-    for cls_id in range(5):
++    for cls_id in range(NUM_CLASSES):
+         cls_idx = np.where(y_train == cls_id)[0]
+         rng.shuffle(cls_idx)
+         n_total = len(cls_idx)
+@@ -121,7 +157,7 @@
+ 
+ 
+ class _LocalClientProxy(ClientProxy):
+-    """Lightweight Flower ClientProxy wrapping an in-process NumPyClient."""
++    """Minimal Flower ClientProxy so in-process results can be passed to FedAvg."""
+ 
+     def __init__(self, cid: str) -> None:
+         super().__init__(cid)
+@@ -142,45 +178,73 @@
+         raise NotImplementedError
+ 
+ 
++def _weighted_metric_avg(metrics: List[Tuple[int, Dict[str, Any]]]) -> Dict[str, Any]:
++    """Flower metrics aggregation: sample-weighted mean of every numeric metric."""
++    total = sum(n for n, _ in metrics)
++    out: Dict[str, Any] = {}
++    if total == 0:
++        return out
++    keys = {k for _, m in metrics for k, v in m.items() if isinstance(v, (int, float))}
++    for k in keys:
++        out[k] = round(sum(n * float(m.get(k, 0.0)) for n, m in metrics) / total, 4)
++    return out
++
++
+ class WarehouseFlowerClient(NumPyClient):
+-    """Flower NumPyClient representing an industrial warehouse edge node."""
++    """Flower NumPyClient representing an industrial warehouse edge node.
++
++    Holds raw (unscaled) local data. Only feature statistics (count, sum, sum of
++    squares) and model parameters are ever returned to the server.
++    """
+ 
+     def __init__(
+         self,
+         warehouse_name: str,
+         X_local: np.ndarray,
+         y_local: np.ndarray,
+-        X_val: np.ndarray,
+-        y_val: np.ndarray,
+         local_epochs: int = 4,
+         lr: float = 1e-3,
+         seed: int = 42,
++        val_fraction: float = LOCAL_VAL_FRACTION,
+     ) -> None:
+         self.warehouse_name = warehouse_name
+-        self.X_local = X_local
+-        self.y_local = y_local
+-        self.X_val = X_val
+-        self.y_val = y_val
+         self.local_epochs = local_epochs
+         self.lr = lr
+         self.seed = seed
+-        self.model = CollisionMLP(input_dim=X_local.shape[1], num_classes=5)
++        strat = y_local if np.min(np.bincount(y_local, minlength=NUM_CLASSES)[np.unique(y_local)]) >= 2 else None
++        self.X_train_raw, self.X_val_raw, self.y_train, self.y_val = train_test_split(
++            X_local, y_local, test_size=val_fraction, random_state=seed, stratify=strat
++        )
++        self.X_train = self.X_train_raw
++        self.X_val = self.X_val_raw
++        self.model = CollisionMLP(input_dim=X_local.shape[1], num_classes=NUM_CLASSES)
++
++    # -- federated statistics (pre-training round) --
++    def local_feature_statistics(self) -> Tuple[int, np.ndarray, np.ndarray]:
++        X = self.X_train_raw.astype(np.float64)
++        return int(len(X)), X.sum(axis=0), (X ** 2).sum(axis=0)
++
++    def set_scaler(self, scaler: StandardScaler) -> None:
++        self.X_train = scaler.transform(self.X_train_raw).astype(np.float32)
++        self.X_val = scaler.transform(self.X_val_raw).astype(np.float32)
+ 
++    # -- Flower NumPyClient API --
+     def get_parameters(self, config: Dict[str, Any]) -> List[np.ndarray]:
+         return _get_parameters(self.model)
+ 
+     def fit(self, parameters: List[np.ndarray], config: Dict[str, Any]) -> Tuple[List[np.ndarray], int, Dict[str, Any]]:
+         _set_parameters(self.model, parameters)
+-        torch.manual_seed(self.seed + int(config.get("server_round", 0)))
++        rnd = int(config.get("server_round", 0))
++        torch.manual_seed(self.seed + rnd)
+ 
+         criterion = nn.CrossEntropyLoss()
+         optimizer = torch.optim.Adam(self.model.parameters(), lr=self.lr, weight_decay=1e-4)
+-
+         ds = torch.utils.data.TensorDataset(
+-            torch.tensor(self.X_local, dtype=torch.float32),
+-            torch.tensor(self.y_local, dtype=torch.long),
++            torch.tensor(self.X_train, dtype=torch.float32),
++            torch.tensor(self.y_train, dtype=torch.long),
+         )
+-        loader = torch.utils.data.DataLoader(ds, batch_size=32, shuffle=True)
++        gen = torch.Generator().manual_seed(self.seed * 1000 + rnd)
++        loader = torch.utils.data.DataLoader(ds, batch_size=32, shuffle=True, generator=gen)
+ 
+         self.model.train()
+         total_loss = 0.0
+@@ -188,27 +252,22 @@
+         for _ in range(self.local_epochs):
+             for xb, yb in loader:
+                 optimizer.zero_grad()
+-                logits = self.model(xb)
+-                loss = criterion(logits, yb)
++                loss = criterion(self.model(xb), yb)
+                 loss.backward()
+                 optimizer.step()
+                 total_loss += float(loss.item()) * len(xb)
+                 total_samples += len(xb)
+ 
+-        avg_loss = total_loss / max(1, total_samples)
+         self.model.eval()
+         with torch.no_grad():
+-            local_preds = self.model(torch.tensor(self.X_local, dtype=torch.float32)).argmax(dim=1).numpy()
+-            local_acc = float(np.mean(local_preds == self.y_local))
+-            val_preds = self.model(torch.tensor(self.X_val, dtype=torch.float32)).argmax(dim=1).numpy()
+-            val_acc = float(np.mean(val_preds == self.y_val))
++            local_acc = float(np.mean(self.model(torch.tensor(self.X_train)).argmax(dim=1).numpy() == self.y_train))
++            val_acc = float(np.mean(self.model(torch.tensor(self.X_val)).argmax(dim=1).numpy() == self.y_val))
+ 
+         return (
+             _get_parameters(self.model),
+-            int(len(self.X_local)),
++            int(len(self.X_train)),
+             {
+-                "warehouse": self.warehouse_name,
+-                "train_loss": round(avg_loss, 4),
++                "train_loss": round(total_loss / max(1, total_samples), 4),
+                 "local_accuracy": round(local_acc, 4),
+                 "val_accuracy": round(val_acc, 4),
+             },
+@@ -217,75 +276,77 @@
+     def evaluate(self, parameters: List[np.ndarray], config: Dict[str, Any]) -> Tuple[float, int, Dict[str, Any]]:
+         _set_parameters(self.model, parameters)
+         self.model.eval()
+-        criterion = nn.CrossEntropyLoss()
+         with torch.no_grad():
+             logits = self.model(torch.tensor(self.X_val, dtype=torch.float32))
+-            loss = float(criterion(logits, torch.tensor(self.y_val, dtype=torch.long)).item())
+-            preds = logits.argmax(dim=1).numpy()
+-            acc = float(np.mean(preds == self.y_val))
++            loss = float(nn.CrossEntropyLoss()(logits, torch.tensor(self.y_val, dtype=torch.long)).item())
++            acc = float(np.mean(logits.argmax(dim=1).numpy() == self.y_val))
+         return loss, int(len(self.X_val)), {"accuracy": round(acc, 4)}
+ 
+ 
++def federated_scaler(clients: List[WarehouseFlowerClient]) -> Tuple[StandardScaler, Dict[str, Any]]:
++    """Server-side: build a StandardScaler from aggregated client sums only."""
++    stats = [c.local_feature_statistics() for c in clients]
++    n = sum(s[0] for s in stats)
++    total = sum(s[1] for s in stats)
++    total_sq = sum(s[2] for s in stats)
++    mean = total / n
++    var = np.maximum(total_sq / n - mean ** 2, 0.0)
++    scale = np.sqrt(var)
++    scale[scale < 1e-12] = 1.0  # same convention as sklearn for constant features
++
++    scaler = StandardScaler()
++    scaler.mean_ = mean
++    scaler.var_ = var
++    scaler.scale_ = scale
++    scaler.n_features_in_ = int(len(mean))
++    scaler.n_samples_seen_ = int(n)
++    return scaler, {"method": "federated sums (count, sum, sum of squares)", "samples": int(n)}
++
++
+ def run_federated_training(
+     rounds: int = 8,
+     local_epochs: int = 4,
+     distribution: str = "iid",
+     seed: int = 42,
+     progress_callback: Optional[Callable[[Dict[str, Any]], None]] = None,
++    feature_set: str = "engineered",
++    save: bool = True,
+ ) -> Dict[str, Any]:
+-    """Execute multi-round FedAvg across Warehouse A, B, and C using Flower."""
++    """Execute multi-round FedAvg across Warehouse A, B, and C using Flower's strategy."""
++    cols = check_feature_set(feature_set)
+     rounds = max(1, min(30, int(rounds)))
+     local_epochs = max(1, min(15, int(local_epochs)))
+     distribution = "non-iid" if distribution.lower() in ("non-iid", "non_iid", "noniid") else "iid"
+ 
+-    # Load centralized artifacts for consistent scaler & test split comparison
+-    central_artifacts = load_ml_artifacts()
+-    central_metrics = central_artifacts["metrics"]
+-    scaler: StandardScaler = central_artifacts["scaler"]
+-
+-    df = load_or_generate_dataset(seed=seed)
+-    X = df[FEATURE_COLUMNS].to_numpy(dtype=np.float32)
+-    y = df[TARGET_COLUMN].to_numpy(dtype=np.int64)
+-
+-    X_train, X_test, y_train, y_test = train_test_split(
+-        X, y, test_size=0.2, random_state=seed, stratify=y
+-    )
+-    X_train_scaled = scaler.transform(X_train)
+-    X_test_scaled = scaler.transform(X_test)
+-
+-    partitions = partition_client_data(X_train_scaled, y_train, distribution=distribution, seed=seed)
++    # Same held-out test rows as the centralised pipeline (fixed DATA_SPLIT_SEED).
++    X_train, X_test, y_train, y_test = load_split(feature_set)
++    partitions = partition_client_data(X_train, y_train, distribution=distribution, seed=seed)
+ 
+     clients: List[WarehouseFlowerClient] = []
+     proxies: List[_LocalClientProxy] = []
+-    client_profiles: List[Dict[str, Any]] = []
+-
+     for idx, wh_name in enumerate(WAREHOUSE_NAMES):
+         Xc, yc = partitions[idx]
+-        class_counts = {
+-            COLLISION_LABELS[c]: int(np.sum(yc == c))
+-            for c in range(5)
+-        }
++        clients.append(WarehouseFlowerClient(wh_name, Xc, yc, local_epochs=local_epochs, seed=seed + idx * 17))
++        proxies.append(_LocalClientProxy(cid=f"client_{idx + 1}"))
++
++    scaler, scaler_info = federated_scaler(clients)
++    for c in clients:
++        c.set_scaler(scaler)
++    X_test_scaled = scaler.transform(X_test).astype(np.float32)
++
++    client_profiles = []
++    for idx, (c, (Xc, yc)) in enumerate(zip(clients, partitions)):
+         client_profiles.append({
+             "client_id": f"client_{idx + 1}",
+-            "name": wh_name,
++            "name": c.warehouse_name,
+             "samples": int(len(Xc)),
+-            "class_distribution": class_counts,
++            "train_samples": int(len(c.X_train)),
++            "local_val_samples": int(len(c.X_val)),
++            "class_distribution": {COLLISION_LABELS[k]: int(np.sum(yc == k)) for k in range(NUM_CLASSES)},
+         })
+-        clients.append(
+-            WarehouseFlowerClient(
+-                warehouse_name=wh_name,
+-                X_local=Xc,
+-                y_local=yc,
+-                X_val=X_test_scaled,
+-                y_val=y_test,
+-                local_epochs=local_epochs,
+-                seed=seed + idx * 17,
+-            )
+-        )
+-        proxies.append(_LocalClientProxy(cid=f"client_{idx + 1}"))
+ 
+     torch.manual_seed(seed)
+-    global_model = CollisionMLP(input_dim=len(FEATURE_COLUMNS), num_classes=5)
++    global_model = CollisionMLP(input_dim=len(cols), num_classes=NUM_CLASSES)
+     current_params: Parameters = ndarrays_to_parameters(_get_parameters(global_model))
+ 
+     strategy = FedAvg(
+@@ -295,10 +356,13 @@
+         min_evaluate_clients=3,
+         min_available_clients=3,
+         initial_parameters=current_params,
++        fit_metrics_aggregation_fn=_weighted_metric_avg,
++        evaluate_metrics_aggregation_fn=_weighted_metric_avg,
+     )
+ 
+     round_history: List[Dict[str, Any]] = []
+     criterion = nn.CrossEntropyLoss()
++    global_probs = None
+ 
+     for r in range(1, rounds + 1):
+         ndarrays = parameters_to_ndarrays(current_params)
+@@ -306,111 +370,157 @@
+         client_round_metrics: List[Dict[str, Any]] = []
+ 
+         for proxy, client in zip(proxies, clients):
+-            updated_ndarrays, num_examples, metrics = client.fit(ndarrays, {"server_round": r})
+-            fit_res = FitRes(
++            updated, num_examples, metrics = client.fit(ndarrays, {"server_round": r})
++            fit_results.append((proxy, FitRes(
+                 status=Status(code=Code.OK, message="OK"),
+-                parameters=ndarrays_to_parameters(updated_ndarrays),
++                parameters=ndarrays_to_parameters(updated),
+                 num_examples=num_examples,
+                 metrics=metrics,
+-            )
+-            fit_results.append((proxy, fit_res))
++            )))
+             client_round_metrics.append({
+                 "client_id": proxy.cid,
+                 "name": client.warehouse_name,
+                 "samples": num_examples,
+                 "train_loss": metrics["train_loss"],
+                 "local_accuracy": metrics["local_accuracy"],
+-                "val_accuracy": metrics["val_accuracy"],
++                "val_accuracy": metrics["val_accuracy"],  # client's OWN local validation split
+             })
+ 
+-        # Genuine Flower FedAvg parameter aggregation
+-        aggregated_params, _ = strategy.aggregate_fit(r, fit_results, [])
++        aggregated_params, fit_agg = strategy.aggregate_fit(r, fit_results, [])
+         if aggregated_params is not None:
+             current_params = aggregated_params
++        global_nd = parameters_to_ndarrays(current_params)
++        _set_parameters(global_model, global_nd)
+ 
+-        global_ndarrays = parameters_to_ndarrays(current_params)
+-        _set_parameters(global_model, global_ndarrays)
++        # Federated evaluation: each client evaluates the new global model locally.
++        eval_results: List[Tuple[ClientProxy, EvaluateRes]] = []
++        for proxy, client in zip(proxies, clients):
++            loss, n_val, m = client.evaluate(global_nd, {"server_round": r})
++            eval_results.append((proxy, EvaluateRes(status=Status(code=Code.OK, message="OK"), loss=loss, num_examples=n_val, metrics=m)))
++        fed_eval_loss, fed_eval_metrics = strategy.aggregate_evaluate(r, eval_results, [])
+ 
++        # Held-out global test (simulation-only: a real deployment would have no such pooled set).
+         global_model.eval()
+         with torch.no_grad():
+-            logits = global_model(torch.tensor(X_test_scaled, dtype=torch.float32))
++            logits = global_model(torch.tensor(X_test_scaled))
+             global_loss = float(criterion(logits, torch.tensor(y_test, dtype=torch.long)).item())
+-            global_preds = logits.argmax(dim=1).numpy()
++            global_probs = torch.softmax(logits, dim=1).numpy()
++        eval_metrics = compute_classification_metrics(y_test, global_probs.argmax(axis=1))
+ 
+-        eval_metrics = compute_classification_metrics(y_test, global_preds)
+         round_entry = {
+             "round": r,
+             "global_loss": round(global_loss, 4),
+             "global_accuracy": eval_metrics["accuracy"],
+             "global_f1": eval_metrics["f1_score"],
+-            "participating_clients": 3,
++            "federated_eval_loss": round(float(fed_eval_loss), 4) if fed_eval_loss is not None else None,
++            "federated_eval_accuracy": fed_eval_metrics.get("accuracy"),
++            "aggregated_train_loss": fit_agg.get("train_loss"),
++            "participating_clients": len(fit_results),
+             "clients": client_round_metrics,
+         }
+         round_history.append(round_entry)
+-
+         if progress_callback is not None:
+             progress_callback(round_entry)
+ 
+-    # Save aggregated global model
+-    os.makedirs(ARTIFACTS_DIR, exist_ok=True)
+-    torch.save(global_model.state_dict(), FL_MODEL_PATH)
++    final_eval = compute_classification_metrics(y_test, global_probs.argmax(axis=1), global_probs)
++
++    central_cmp: Dict[str, Any] = {}
++    central_metrics_path = artifact_paths(feature_set)["metrics"]
++    if os.path.exists(central_metrics_path):
++        with open(central_metrics_path, "r", encoding="utf-8") as f:
++            cm = json.load(f)
++        for key in ("random_forest", "centralized_mlp"):
++            central_cmp[key] = {k: cm[key].get(k) for k in ("accuracy", "precision", "recall", "f1_score", "hazard_miss_rate")}
++    central_cmp["federated_mlp"] = {k: final_eval.get(k) for k in ("accuracy", "precision", "recall", "f1_score", "hazard_miss_rate")}
+ 
+-    final_eval = compute_classification_metrics(y_test, global_preds)
+     results = {
+-        "framework": "Flower (flwr) FedAvg + PyTorch MLP",
++        "framework": "Flower (flwr) FedAvg strategy + PyTorch MLP, single-process simulation",
++        "feature_set": feature_set,
+         "distribution": distribution,
+         "rounds": rounds,
+         "local_epochs": local_epochs,
+         "client_count": 3,
+         "clients": client_profiles,
++        "scaler": scaler_info,
+         "round_history": round_history,
+         "federated_global": final_eval,
+-        "centralized_comparison": {
+-            "random_forest": {
+-                "accuracy": central_metrics["random_forest"]["accuracy"],
+-                "precision": central_metrics["random_forest"]["precision"],
+-                "recall": central_metrics["random_forest"]["recall"],
+-                "f1_score": central_metrics["random_forest"]["f1_score"],
+-            },
+-            "centralized_mlp": {
+-                "accuracy": central_metrics["centralized_mlp"]["accuracy"],
+-                "precision": central_metrics["centralized_mlp"]["precision"],
+-                "recall": central_metrics["centralized_mlp"]["recall"],
+-                "f1_score": central_metrics["centralized_mlp"]["f1_score"],
+-            },
+-            "federated_mlp": {
+-                "accuracy": final_eval["accuracy"],
+-                "precision": final_eval["precision"],
+-                "recall": final_eval["recall"],
+-                "f1_score": final_eval["f1_score"],
+-            },
++        "centralized_comparison": central_cmp,
++        "evaluation_note": (
++            "global_* metrics use the same held-out test split as the centralised models "
++            f"(split seed {DATA_SPLIT_SEED}); federated_eval_* metrics are the Flower-aggregated "
++            "results of each client evaluating on its own local validation split."
++        ),
++        "run_config": {
++            "trained_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
++            "seed": seed,
++            "data_split_seed": DATA_SPLIT_SEED,
++            "local_val_fraction": LOCAL_VAL_FRACTION,
++            "client_batch_size": 32,
++            "client_lr": 1e-3,
++            "environment": environment_info(),
+         },
+     }
+ 
+-    with open(FL_RESULTS_PATH, "w", encoding="utf-8") as f:
+-        json.dump(results, f, indent=2)
++    if save:
++        paths = fl_paths(feature_set)
++        atomic_torch_save(global_model.state_dict(), paths["model"])
++        atomic_joblib_dump(scaler, paths["scaler"])
++        atomic_json_dump(results, paths["results"])
++        atomic_json_dump(results, paths["results"].replace(".json", f"_{distribution}.json"))
++        invalidate_federated_cache(feature_set)
+ 
+     return results
+ 
+ 
+-def load_federated_model() -> CollisionMLP:
+-    if not os.path.exists(FL_MODEL_PATH):
+-        run_federated_training(rounds=8, local_epochs=4, distribution="iid")
+-    model = CollisionMLP()
+-    model.load_state_dict(torch.load(FL_MODEL_PATH, map_location="cpu", weights_only=True))
+-    model.eval()
+-    return model
+-
+-
+-def load_or_run_federated_results() -> Dict[str, Any]:
+-    if os.path.exists(FL_RESULTS_PATH):
+-        with open(FL_RESULTS_PATH, "r", encoding="utf-8") as f:
++# ---------------------------------------------------------------------------
++# Loading (cached)
++# ---------------------------------------------------------------------------
++
++_FL_CACHE: Dict[str, Dict[str, Any]] = {}
++_FL_LOCK = threading.RLock()
++
++
++def invalidate_federated_cache(feature_set: Optional[str] = None) -> None:
++    with _FL_LOCK:
++        if feature_set is None:
++            _FL_CACHE.clear()
++        else:
++            _FL_CACHE.pop(feature_set, None)
++
++
++def load_federated_bundle(feature_set: str = "engineered") -> Dict[str, Any]:
++    """Return {"model", "scaler"} for the latest federated global model."""
++    cols = check_feature_set(feature_set)
++    with _FL_LOCK:
++        if feature_set in _FL_CACHE:
++            return _FL_CACHE[feature_set]
++        paths = fl_paths(feature_set)
++        if not (os.path.exists(paths["model"]) and os.path.exists(paths["scaler"])):
++            run_federated_training(rounds=8, local_epochs=4, distribution="iid", feature_set=feature_set)
++        model = CollisionMLP(input_dim=len(cols))
++        model.load_state_dict(torch.load(paths["model"], map_location="cpu", weights_only=True))
++        model.eval()
++        bundle = {"model": model, "scaler": joblib.load(paths["scaler"])}
++        _FL_CACHE[feature_set] = bundle
++        return bundle
++
++
++def load_federated_model(feature_set: str = "engineered") -> CollisionMLP:
++    return load_federated_bundle(feature_set)["model"]
++
++
++def load_or_run_federated_results(feature_set: str = "engineered") -> Dict[str, Any]:
++    path = fl_paths(feature_set)["results"]
++    if os.path.exists(path):
++        with open(path, "r", encoding="utf-8") as f:
+             return json.load(f)
+-    return run_federated_training(rounds=8, local_epochs=4, distribution="iid")
++    return run_federated_training(rounds=8, local_epochs=4, distribution="iid", feature_set=feature_set)
+ 
+ 
+ if __name__ == "__main__":
+-    out = run_federated_training(rounds=6, local_epochs=4, distribution="iid")
+-    print("IID Global Accuracy:", out["federated_global"]["accuracy"], "F1:", out["federated_global"]["f1_score"])
+-    out_niid = run_federated_training(rounds=6, local_epochs=4, distribution="non-iid")
+-    print("Non-IID Global Accuracy:", out_niid["federated_global"]["accuracy"], "F1:", out_niid["federated_global"]["f1_score"])
++    for fs in FEATURE_SETS:
++        out_niid = run_federated_training(rounds=8, local_epochs=4, distribution="non-iid", feature_set=fs)
++        print(f"[{fs}] Non-IID global acc {out_niid['federated_global']['accuracy']} F1 {out_niid['federated_global']['f1_score']}")
++        # IID last so the default saved model is the IID one
++        out = run_federated_training(rounds=8, local_epochs=4, distribution="iid", feature_set=fs)
++        print(f"[{fs}] IID global acc {out['federated_global']['accuracy']} F1 {out['federated_global']['f1_score']}")
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/hardware/__init__.py v2/hardware/__init__.py
+--- orig/hardware/__init__.py	1970-01-01 00:00:00.000000000 +0000
++++ v2/hardware/__init__.py	2026-12-09 17:44:10.943008579 +0000
+@@ -0,0 +1 @@
++"""Optional backend-to-Arduino serial bridge (SAFE / WARNING / DANGER)."""
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/hardware/serial_bridge.py v2/hardware/serial_bridge.py
+--- orig/hardware/serial_bridge.py	1970-01-01 00:00:00.000000000 +0000
++++ v2/hardware/serial_bridge.py	2026-12-09 17:44:10.944785648 +0000
+@@ -0,0 +1,206 @@
++"""Backend -> Arduino serial bridge for the FedXCollision obstacle-warning box.
++
++Status: software side implemented and tested against a pyserial loopback
++(`loop://`). NOT yet tested against the physical Arduino: the current Arduino
++sketch has not been shared, so the receiving side must be merged into it
++(see docs/ARDUINO_SERIAL_PROTOCOL.md).
++
++Protocol (newline-delimited ASCII, 9600 baud by default):
++  host -> Arduino : SAFE | WARNING | DANGER | AUTO | PING
++  Arduino -> host : ACK <command>   (optional; logged if present)
++The host re-sends the current state every HEARTBEAT_SEC seconds. The Arduino
++sketch should fall back to its own ultrasonic thresholds (standalone mode) if it
++hears nothing for ~3 s, so unplugging the laptop or stopping the backend never
++leaves the box stuck on a stale state.
++
++The bridge is OFF unless explicitly connected (API call or FEDX_SERIAL_PORT
++environment variable). It never reports "connected" unless the port opened.
++"""
++
++from __future__ import annotations
++
++import logging
++import threading
++import time
++from typing import Any, Dict, List, Optional
++
++log = logging.getLogger("fedx.hardware")
++
++try:
++    import serial  # pyserial
++    import serial.tools.list_ports
++    _PYSERIAL_OK = True
++except ImportError:  # pragma: no cover - environment dependent
++    serial = None  # type: ignore
++    _PYSERIAL_OK = False
++
++VALID_COMMANDS = ("SAFE", "WARNING", "DANGER", "AUTO", "PING")
++HEARTBEAT_SEC = 1.0
++RECONNECT_SEC = 5.0
++
++
++def map_collision_state(collision_state: Dict[str, Any]) -> str:
++    """Map the simulation's rule-based collision state to a hardware warning level.
++
++    Any actual collision -> DANGER, else any potential conflict -> WARNING, else SAFE.
++    Uses the rule-based detector (the ground truth of the simulation), not the ML
++    prediction, so the physical warning cannot be suppressed by a model error.
++    """
++    alerts = collision_state.get("alerts", []) if collision_state else []
++    if any(a.get("severity") == "collision" for a in alerts):
++        return "DANGER"
++    if any(a.get("severity") == "potential" for a in alerts):
++        return "WARNING"
++    return "SAFE"
++
++
++class ArduinoBridge:
++    def __init__(self, baud: int = 9600, reset_delay: float = 2.0) -> None:
++        self.baud = baud
++        self.reset_delay = reset_delay  # Uno auto-resets when the port opens
++        self._ser = None
++        self._port: Optional[str] = None
++        self._lock = threading.RLock()
++        self._desired: str = "SAFE"
++        self._last_sent: Optional[str] = None
++        self._last_sent_at: float = 0.0
++        self._last_ack: Optional[str] = None
++        self._last_error: Optional[str] = None
++        self._sent_count = 0
++        self._want_connected = False
++        self._last_reconnect_try = 0.0
++        self._stop = threading.Event()
++        self._thread: Optional[threading.Thread] = None
++
++    # ---------------- public API ----------------
++    @staticmethod
++    def list_ports() -> List[Dict[str, str]]:
++        if not _PYSERIAL_OK:
++            return []
++        return [
++            {"device": p.device, "description": p.description or "", "hwid": p.hwid or ""}
++            for p in serial.tools.list_ports.comports()
++        ]
++
++    def connect(self, port: str, baud: Optional[int] = None) -> Dict[str, Any]:
++        if not _PYSERIAL_OK:
++            raise RuntimeError("pyserial is not installed (pip install pyserial)")
++        if not port or not isinstance(port, str):
++            raise ValueError("port is required, e.g. COM3")
++        with self._lock:
++            self._close_locked()
++            if baud:
++                self.baud = int(baud)
++            self._port = port
++            self._want_connected = True
++            self._open_locked()
++            self._ensure_thread()
++        return self.status()
++
++    def disconnect(self) -> Dict[str, Any]:
++        with self._lock:
++            self._want_connected = False
++            if self._ser is not None:
++                try:
++                    self._write_locked("AUTO")  # hand control back to the sensor logic
++                except Exception:
++                    pass
++            self._close_locked()
++        return self.status()
++
++    def set_state(self, state: str) -> None:
++        state = state.upper().strip()
++        if state not in ("SAFE", "WARNING", "DANGER", "AUTO"):
++            raise ValueError(f"Invalid state '{state}'")
++        with self._lock:
++            self._desired = state
++
++    def status(self) -> Dict[str, Any]:
++        with self._lock:
++            return {
++                "pyserial_available": _PYSERIAL_OK,
++                "connected": self._ser is not None,
++                "port": self._port,
++                "baud": self.baud,
++                "desired_state": self._desired,
++                "last_sent": self._last_sent,
++                "last_ack": self._last_ack,
++                "sent_count": self._sent_count,
++                "last_error": self._last_error,
++                "note": "Hardware link status only; the ML models do not run on the Arduino.",
++            }
++
++    def shutdown(self) -> None:
++        self._stop.set()
++        self.disconnect()
++
++    # ---------------- internals ----------------
++    def _ensure_thread(self) -> None:
++        if self._thread is None or not self._thread.is_alive():
++            self._stop.clear()
++            self._thread = threading.Thread(target=self._loop, name="arduino-bridge", daemon=True)
++            self._thread.start()
++
++    def _open_locked(self) -> None:
++        self._last_reconnect_try = time.monotonic()
++        try:
++            self._ser = serial.serial_for_url(self._port, baudrate=self.baud, timeout=0, write_timeout=0.5)
++            if self.reset_delay and not str(self._port).startswith("loop://"):
++                time.sleep(self.reset_delay)
++            self._last_error = None
++            self._last_sent = None  # force immediate send of current state
++            log.info("Arduino bridge connected on %s @ %d", self._port, self.baud)
++        except Exception as exc:  # SerialException, PermissionError (port busy, e.g. Serial Monitor open)
++            self._ser = None
++            self._last_error = f"open failed: {exc}"
++            log.warning("Arduino bridge: %s", self._last_error)
++
++    def _close_locked(self) -> None:
++        if self._ser is not None:
++            try:
++                self._ser.close()
++            except Exception:
++                pass
++        self._ser = None
++
++    def _write_locked(self, cmd: str) -> None:
++        assert cmd in VALID_COMMANDS
++        self._ser.write((cmd + "\n").encode("ascii"))
++        self._ser.flush()
++        self._last_sent = cmd
++        self._last_sent_at = time.monotonic()
++        self._sent_count += 1
++
++    def _read_acks_locked(self) -> None:
++        try:
++            waiting = self._ser.in_waiting
++            if waiting:
++                data = self._ser.read(waiting).decode("ascii", errors="replace")
++                lines = [ln.strip() for ln in data.splitlines() if ln.strip()]
++                if lines:
++                    self._last_ack = lines[-1][:64]
++        except Exception:
++            pass
++
++    def _loop(self) -> None:
++        while not self._stop.is_set():
++            time.sleep(0.1)
++            with self._lock:
++                if not self._want_connected:
++                    continue
++                if self._ser is None:
++                    if time.monotonic() - self._last_reconnect_try >= RECONNECT_SEC:
++                        self._open_locked()
++                    continue
++                try:
++                    due = (self._desired != self._last_sent) or (time.monotonic() - self._last_sent_at >= HEARTBEAT_SEC)
++                    if due:
++                        self._write_locked(self._desired)
++                    self._read_acks_locked()
++                except Exception as exc:  # device unplugged, write timeout, etc.
++                    self._last_error = f"write failed: {exc}"
++                    log.warning("Arduino bridge: %s (will retry)", self._last_error)
++                    self._close_locked()
++
++
++bridge = ArduinoBridge()
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/models/ml_pipeline.py v2/models/ml_pipeline.py
+--- orig/models/ml_pipeline.py	2026-12-09 17:36:19.428039840 +0000
++++ v2/models/ml_pipeline.py	2026-12-09 17:41:28.640320200 +0000
+@@ -1,14 +1,31 @@
+-"""Centralized ML pipeline: Random Forest baseline + PyTorch MLP classifier."""
++"""Centralized ML pipeline: Random Forest baseline + PyTorch MLP classifier.
++
++v2 changes (see reports/ENGINEERING_REPORT.md):
++- Fixed train/test split seed (DATA_SPLIT_SEED) shared by centralised and federated
++  training, so their test sets are identical and comparisons are valid.
++- Two feature sets: "engineered" (original 20 features) and "raw_state"
++  (instantaneous AGV state only; see data.dataset_generator.RAW_STATE_COLUMNS).
++- Extra metrics: weighted averages, ROC-AUC, hazard miss rate (safety-critical
++  false negatives: a hazard class predicted as No Collision).
++- Run configuration recorded (hyperparameters, seeds, dataset hash, versions).
++- Artifacts cached in memory and written atomically.
++- Input validation for inference.
++"""
+ 
+ from __future__ import annotations
+ 
+ import json
++import math
+ import os
+-from typing import Dict, Any, List, Tuple
++import platform
++import threading
++from datetime import datetime, timezone
++from typing import Dict, Any, List, Optional, Tuple
+ 
+ import joblib
+ import numpy as np
+ import pandas as pd
++import sklearn
+ import torch
+ import torch.nn as nn
+ from sklearn.ensemble import RandomForestClassifier
+@@ -16,24 +33,67 @@
+     accuracy_score,
+     precision_recall_fscore_support,
+     confusion_matrix,
++    roc_auc_score,
+ )
+ from sklearn.model_selection import train_test_split
+ from sklearn.preprocessing import StandardScaler
+ 
+-from data.dataset_generator import FEATURE_COLUMNS, TARGET_COLUMN, load_or_generate_dataset
++from data.dataset_generator import (
++    DATASET_PATH,
++    FEATURE_COLUMNS,
++    FEATURE_SETS,
++    TARGET_COLUMN,
++    file_sha256,
++    load_or_generate_dataset,
++)
+ from simulation.collision import COLLISION_LABELS
+ 
+ ARTIFACTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "artifacts")
+-RF_MODEL_PATH = os.path.join(ARTIFACTS_DIR, "rf_model.joblib")
+-SCALER_PATH = os.path.join(ARTIFACTS_DIR, "scaler.joblib")
+-MLP_MODEL_PATH = os.path.join(ARTIFACTS_DIR, "mlp_centralized.pt")
+-METRICS_PATH = os.path.join(ARTIFACTS_DIR, "ml_metrics.json")
++
++# One fixed split for every experiment (centralised + federated). The `seed`
++# arguments elsewhere only control model initialisation, shuffling and client
++# partitioning, never which rows are held out for testing.
++DATA_SPLIT_SEED = 42
++TEST_SIZE = 0.2
++
++NUM_CLASSES = 5
++HAZARD_CLASSES = (1, 2, 3, 4)
++
++RF_PARAMS = {"n_estimators": 120, "max_depth": 12, "n_jobs": 1}
++MLP_PARAMS = {"hidden": [64, 32], "dropout": 0.15, "lr": 1e-3, "weight_decay": 1e-4, "batch_size": 64}
++
++
++def _suffix(feature_set: str) -> str:
++    return "" if feature_set == "engineered" else f"_{feature_set}"
++
++
++def artifact_paths(feature_set: str = "engineered") -> Dict[str, str]:
++    sfx = _suffix(feature_set)
++    return {
++        "rf": os.path.join(ARTIFACTS_DIR, f"rf_model{sfx}.joblib"),
++        "scaler": os.path.join(ARTIFACTS_DIR, f"scaler{sfx}.joblib"),
++        "mlp": os.path.join(ARTIFACTS_DIR, f"mlp_centralized{sfx}.pt"),
++        "metrics": os.path.join(ARTIFACTS_DIR, f"ml_metrics{sfx}.json"),
++    }
++
++
++# Backwards-compatible module constants (engineered feature set)
++RF_MODEL_PATH = artifact_paths()["rf"]
++SCALER_PATH = artifact_paths()["scaler"]
++MLP_MODEL_PATH = artifact_paths()["mlp"]
++METRICS_PATH = artifact_paths()["metrics"]
++
++
++def check_feature_set(feature_set: str) -> List[str]:
++    if feature_set not in FEATURE_SETS:
++        raise ValueError(f"Unknown feature_set '{feature_set}'. Expected one of {list(FEATURE_SETS)}")
++    return FEATURE_SETS[feature_set]
+ 
+ 
+ class CollisionMLP(nn.Module):
+     """Feed-forward PyTorch classifier compatible with FedAvg weight averaging."""
+ 
+-    def __init__(self, input_dim: int = len(FEATURE_COLUMNS), num_classes: int = 5) -> None:
++    def __init__(self, input_dim: int = len(FEATURE_COLUMNS), num_classes: int = NUM_CLASSES) -> None:
+         super().__init__()
+         self.net = nn.Sequential(
+             nn.Linear(input_dim, 64),
+@@ -48,18 +108,86 @@
+         return self.net(x)
+ 
+ 
+-def compute_classification_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> Dict[str, Any]:
++# ---------------------------------------------------------------------------
++# Atomic persistence helpers
++# ---------------------------------------------------------------------------
++
++def atomic_joblib_dump(obj: Any, path: str) -> None:
++    os.makedirs(os.path.dirname(path), exist_ok=True)
++    tmp = path + ".tmp"
++    joblib.dump(obj, tmp)
++    os.replace(tmp, path)
++
++
++def atomic_torch_save(state: Any, path: str) -> None:
++    os.makedirs(os.path.dirname(path), exist_ok=True)
++    tmp = path + ".tmp"
++    torch.save(state, tmp)
++    os.replace(tmp, path)
++
++
++def atomic_json_dump(obj: Any, path: str) -> None:
++    os.makedirs(os.path.dirname(path), exist_ok=True)
++    tmp = path + ".tmp"
++    with open(tmp, "w", encoding="utf-8") as f:
++        json.dump(obj, f, indent=2)
++    os.replace(tmp, path)
++
++
++def environment_info() -> Dict[str, str]:
++    import flwr  # noqa: WPS433 (optional, but listed in requirements)
++    try:
++        import shap
++        shap_v = shap.__version__
++    except Exception:  # pragma: no cover
++        shap_v = "not installed"
++    return {
++        "python": platform.python_version(),
++        "platform": platform.platform(),
++        "numpy": np.__version__,
++        "pandas": pd.__version__,
++        "scikit_learn": sklearn.__version__,
++        "torch": torch.__version__,
++        "torch_device": "cpu",
++        "cuda_available": str(torch.cuda.is_available()),
++        "flwr": flwr.__version__,
++        "shap": shap_v,
++    }
++
++
++# ---------------------------------------------------------------------------
++# Data split and metrics
++# ---------------------------------------------------------------------------
++
++def load_split(feature_set: str = "engineered") -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
++    """Return X_train, X_test, y_train, y_test using the fixed DATA_SPLIT_SEED."""
++    cols = check_feature_set(feature_set)
++    df = load_or_generate_dataset(seed=42)
++    X = df[cols].to_numpy(dtype=np.float32)
++    y = df[TARGET_COLUMN].to_numpy(dtype=np.int64)
++    return train_test_split(X, y, test_size=TEST_SIZE, random_state=DATA_SPLIT_SEED, stratify=y)
++
++
++def compute_classification_metrics(
++    y_true: np.ndarray,
++    y_pred: np.ndarray,
++    y_prob: Optional[np.ndarray] = None,
++) -> Dict[str, Any]:
++    labels = list(range(NUM_CLASSES))
+     acc = float(accuracy_score(y_true, y_pred))
+     prec_macro, rec_macro, f1_macro, _ = precision_recall_fscore_support(
+-        y_true, y_pred, average="macro", zero_division=0
++        y_true, y_pred, labels=labels, average="macro", zero_division=0
++    )
++    prec_w, rec_w, f1_w, _ = precision_recall_fscore_support(
++        y_true, y_pred, labels=labels, average="weighted", zero_division=0
+     )
+     prec_cls, rec_cls, f1_cls, support = precision_recall_fscore_support(
+-        y_true, y_pred, labels=[0, 1, 2, 3, 4], average=None, zero_division=0
++        y_true, y_pred, labels=labels, average=None, zero_division=0
+     )
+-    cm = confusion_matrix(y_true, y_pred, labels=[0, 1, 2, 3, 4]).tolist()
++    cm = confusion_matrix(y_true, y_pred, labels=labels).tolist()
+ 
+     per_class = []
+-    for c in range(5):
++    for c in labels:
+         per_class.append({
+             "class_id": c,
+             "class_name": COLLISION_LABELS[c],
+@@ -69,14 +197,45 @@
+             "support": int(support[c]),
+         })
+ 
+-    return {
++    y_true = np.asarray(y_true)
++    y_pred = np.asarray(y_pred)
++    hazard = np.isin(y_true, HAZARD_CLASSES)
++    safe = y_true == 0
++    hazard_missed = int(np.sum(hazard & (y_pred == 0)))
++    false_alarms = int(np.sum(safe & (y_pred != 0)))
++
++    out: Dict[str, Any] = {
+         "accuracy": round(acc, 4),
+         "precision": round(float(prec_macro), 4),
+         "recall": round(float(rec_macro), 4),
+         "f1_score": round(float(f1_macro), 4),
++        "precision_weighted": round(float(prec_w), 4),
++        "recall_weighted": round(float(rec_w), 4),
++        "f1_weighted": round(float(f1_w), 4),
++        # Safety view: any hazard class (1-4) predicted as "No Collision".
++        "hazard_miss_rate": round(hazard_missed / max(1, int(hazard.sum())), 4),
++        "hazard_missed": hazard_missed,
++        "hazard_total": int(hazard.sum()),
++        "false_alarm_rate": round(false_alarms / max(1, int(safe.sum())), 4),
+         "confusion_matrix": cm,
+         "per_class": per_class,
+     }
++    if y_prob is not None and len(np.unique(y_true)) == NUM_CLASSES:
++        try:
++            out["roc_auc_ovr_macro"] = round(float(roc_auc_score(y_true, y_prob, multi_class="ovr", average="macro", labels=labels)), 4)
++        except ValueError:
++            pass
++    return out
++
++
++# ---------------------------------------------------------------------------
++# Training
++# ---------------------------------------------------------------------------
++
++def _mlp_predict_proba(model: nn.Module, X_scaled: np.ndarray) -> np.ndarray:
++    model.eval()
++    with torch.no_grad():
++        return torch.softmax(model(torch.tensor(X_scaled, dtype=torch.float32)), dim=1).numpy()
+ 
+ 
+ def _train_pytorch_mlp(
+@@ -91,17 +250,21 @@
+     torch.manual_seed(seed)
+     np.random.seed(seed)
+ 
+-    model = CollisionMLP(input_dim=X_train_scaled.shape[1], num_classes=5)
++    model = CollisionMLP(input_dim=X_train_scaled.shape[1], num_classes=NUM_CLASSES)
+     criterion = nn.CrossEntropyLoss()
+-    optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=1e-4)
++    optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=MLP_PARAMS["weight_decay"])
+ 
+     X_t = torch.tensor(X_train_scaled, dtype=torch.float32)
+     y_t = torch.tensor(y_train, dtype=torch.long)
+     X_val = torch.tensor(X_test_scaled, dtype=torch.float32)
+ 
+     dataset = torch.utils.data.TensorDataset(X_t, y_t)
+-    loader = torch.utils.data.DataLoader(dataset, batch_size=64, shuffle=True)
++    gen = torch.Generator().manual_seed(seed)
++    loader = torch.utils.data.DataLoader(dataset, batch_size=MLP_PARAMS["batch_size"], shuffle=True, generator=gen)
+ 
++    # NOTE: the per-epoch "val_accuracy" history is computed on the held-out test
++    # split for monitoring only; it is not used for early stopping or model
++    # selection, so the final test metrics are not tuned on it.
+     history: List[Dict[str, float]] = []
+     for epoch in range(1, epochs + 1):
+         model.train()
+@@ -122,131 +285,191 @@
+         if epoch == 1 or epoch % 5 == 0 or epoch == epochs:
+             history.append({"epoch": epoch, "loss": round(avg_loss, 4), "val_accuracy": round(val_acc, 4)})
+ 
+-    model.eval()
+-    with torch.no_grad():
+-        y_pred = model(X_val).argmax(dim=1).numpy()
+-
+-    metrics = compute_classification_metrics(y_test, y_pred)
++    probs = _mlp_predict_proba(model, X_test_scaled)
++    metrics = compute_classification_metrics(y_test, probs.argmax(axis=1), probs)
+     return model, metrics, history
+ 
+ 
+ def train_centralized_models(
+-    test_size: float = 0.2,
++    test_size: float = TEST_SIZE,
+     seed: int = 42,
+     epochs: int = 35,
++    feature_set: str = "engineered",
++    save: bool = True,
+ ) -> Dict[str, Any]:
+-    """Train Random Forest baseline and PyTorch MLP on the simulation dataset."""
+-    df = load_or_generate_dataset(seed=seed)
+-    X = df[FEATURE_COLUMNS].to_numpy(dtype=np.float32)
+-    y = df[TARGET_COLUMN].to_numpy(dtype=np.int64)
++    """Train Random Forest baseline and PyTorch MLP on the simulation dataset.
+ 
+-    X_train, X_test, y_train, y_test = train_test_split(
+-        X, y, test_size=test_size, random_state=seed, stratify=y
+-    )
++    `seed` controls model initialisation and shuffling. The train/test split is
++    fixed by DATA_SPLIT_SEED so every run and every model is evaluated on the
++    same held-out rows.
++    """
++    cols = check_feature_set(feature_set)
++    if abs(test_size - TEST_SIZE) > 1e-9:
++        raise ValueError(f"test_size is fixed at {TEST_SIZE} so centralised and federated results stay comparable")
++    df = load_or_generate_dataset(seed=42)
++    X_train, X_test, y_train, y_test = load_split(feature_set)
+ 
+-    # 1. Random Forest baseline
+-    rf = RandomForestClassifier(
+-        n_estimators=120,
+-        max_depth=12,
+-        random_state=seed,
+-        n_jobs=1,
+-    )
++    # 1. Random Forest baseline (tree models are scale-invariant: raw features)
++    rf = RandomForestClassifier(random_state=seed, **RF_PARAMS)
+     rf.fit(X_train, y_train)
+-    rf_preds = rf.predict(X_test)
+-    rf_metrics = compute_classification_metrics(y_test, rf_preds)
++    rf_prob = rf.predict_proba(X_test)
++    rf_metrics = compute_classification_metrics(y_test, rf_prob.argmax(axis=1), rf_prob)
+     rf_importances = [
+         {"feature": col, "importance": round(float(imp), 4)}
+-        for col, imp in sorted(
+-            zip(FEATURE_COLUMNS, rf.feature_importances_),
+-            key=lambda x: x[1],
+-            reverse=True,
+-        )
++        for col, imp in sorted(zip(cols, rf.feature_importances_), key=lambda x: x[1], reverse=True)
+     ]
+ 
+-    # 2. PyTorch MLP (centralized)
++    # 2. PyTorch MLP (centralized). Scaler fitted on the training split only.
+     scaler = StandardScaler()
+     X_train_scaled = scaler.fit_transform(X_train)
+     X_test_scaled = scaler.transform(X_test)
+ 
+     mlp, mlp_metrics, mlp_history = _train_pytorch_mlp(
+-        X_train_scaled, y_train, X_test_scaled, y_test, epochs=epochs, seed=seed
++        X_train_scaled, y_train, X_test_scaled, y_test, epochs=epochs, lr=MLP_PARAMS["lr"], seed=seed
+     )
+ 
+-    os.makedirs(ARTIFACTS_DIR, exist_ok=True)
+-    joblib.dump(rf, RF_MODEL_PATH)
+-    joblib.dump(scaler, SCALER_PATH)
+-    torch.save(mlp.state_dict(), MLP_MODEL_PATH)
+-
+     summary = {
++        "feature_set": feature_set,
+         "dataset_rows": int(len(df)),
+         "train_rows": int(len(X_train)),
+         "test_rows": int(len(X_test)),
+-        "feature_columns": FEATURE_COLUMNS,
++        "feature_columns": cols,
+         "class_labels": {str(k): v for k, v in COLLISION_LABELS.items()},
+-        "random_forest": {
+-            **rf_metrics,
+-            "feature_importances": rf_importances,
+-        },
+-        "centralized_mlp": {
+-            **mlp_metrics,
+-            "epochs": epochs,
+-            "history": mlp_history,
++        "random_forest": {**rf_metrics, "feature_importances": rf_importances},
++        "centralized_mlp": {**mlp_metrics, "epochs": epochs, "history": mlp_history},
++        "run_config": {
++            "trained_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
++            "model_seed": seed,
++            "data_split_seed": DATA_SPLIT_SEED,
++            "test_size": TEST_SIZE,
++            "random_forest_params": RF_PARAMS,
++            "mlp_params": {**MLP_PARAMS, "epochs": epochs},
++            "dataset_path": os.path.basename(DATASET_PATH),
++            "dataset_sha256": file_sha256(DATASET_PATH),
++            "label_note": (
++                "Labels come from the rule-based simulation labeller. With the engineered feature set "
++                "the rule's inputs are model inputs, so these scores measure how well the model "
++                "reproduces the rule, not real-world collision prediction."
++            ),
++            "environment": environment_info(),
+         },
+     }
+-    with open(METRICS_PATH, "w", encoding="utf-8") as f:
+-        json.dump(summary, f, indent=2)
++
++    if save:
++        paths = artifact_paths(feature_set)
++        atomic_joblib_dump(rf, paths["rf"])
++        atomic_joblib_dump(scaler, paths["scaler"])
++        atomic_torch_save(mlp.state_dict(), paths["mlp"])
++        atomic_json_dump(summary, paths["metrics"])
++        invalidate_ml_cache(feature_set)
+ 
+     return summary
+ 
+ 
+-def load_ml_artifacts() -> Dict[str, Any]:
+-    if not (os.path.exists(RF_MODEL_PATH) and os.path.exists(SCALER_PATH) and os.path.exists(MLP_MODEL_PATH) and os.path.exists(METRICS_PATH)):
+-        train_centralized_models()
+-
+-    rf = joblib.load(RF_MODEL_PATH)
+-    scaler = joblib.load(SCALER_PATH)
+-    mlp = CollisionMLP()
+-    mlp.load_state_dict(torch.load(MLP_MODEL_PATH, map_location="cpu", weights_only=True))
+-    mlp.eval()
+-    with open(METRICS_PATH, "r", encoding="utf-8") as f:
+-        metrics = json.load(f)
++# ---------------------------------------------------------------------------
++# Artifact loading (cached) and inference
++# ---------------------------------------------------------------------------
++
++_CACHE: Dict[str, Dict[str, Any]] = {}
++_CACHE_LOCK = threading.RLock()
++
++
++def invalidate_ml_cache(feature_set: Optional[str] = None) -> None:
++    with _CACHE_LOCK:
++        if feature_set is None:
++            _CACHE.clear()
++        else:
++            _CACHE.pop(feature_set, None)
++
++
++def load_ml_artifacts(feature_set: str = "engineered") -> Dict[str, Any]:
++    cols = check_feature_set(feature_set)
++    with _CACHE_LOCK:
++        if feature_set in _CACHE:
++            return _CACHE[feature_set]
++        paths = artifact_paths(feature_set)
++        if not all(os.path.exists(p) for p in paths.values()):
++            train_centralized_models(feature_set=feature_set)
++
++        rf = joblib.load(paths["rf"])
++        scaler = joblib.load(paths["scaler"])
++        mlp = CollisionMLP(input_dim=len(cols))
++        mlp.load_state_dict(torch.load(paths["mlp"], map_location="cpu", weights_only=True))
++        mlp.eval()
++        with open(paths["metrics"], "r", encoding="utf-8") as f:
++            metrics = json.load(f)
+ 
+-    return {"rf": rf, "scaler": scaler, "mlp": mlp, "metrics": metrics}
++        bundle = {"rf": rf, "scaler": scaler, "mlp": mlp, "metrics": metrics, "feature_columns": cols}
++        _CACHE[feature_set] = bundle
++        return bundle
++
++
++def feature_vector(feature_row: Dict[str, Any], cols: List[str]) -> np.ndarray:
++    """Validate and convert a feature dict into a (1, n_features) float32 array."""
++    if not isinstance(feature_row, dict):
++        raise ValueError("features must be a JSON object mapping feature name to number")
++    missing = [c for c in cols if c not in feature_row]
++    if missing:
++        raise ValueError(f"Missing features: {missing}")
++    vals = []
++    for c in cols:
++        try:
++            v = float(feature_row[c])
++        except (TypeError, ValueError):
++            raise ValueError(f"Feature '{c}' is not numeric: {feature_row[c]!r}") from None
++        if not math.isfinite(v):
++            raise ValueError(f"Feature '{c}' is not finite: {v}")
++        vals.append(v)
++    return np.array([vals], dtype=np.float32)
++
++
++MODEL_TYPES = ("random_forest", "centralized_mlp", "federated_mlp")
+ 
+ 
+ def predict_from_features(
+     feature_row: Dict[str, Any],
+     model_type: str = "random_forest",
+     custom_mlp: CollisionMLP | None = None,
++    feature_set: str = "engineered",
+ ) -> Dict[str, Any]:
+-    """Run real inference on a single simulation feature dictionary."""
+-    artifacts = load_ml_artifacts()
+-    vec = np.array([[float(feature_row[col]) for col in FEATURE_COLUMNS]], dtype=np.float32)
++    """Run real inference on a single simulation feature dictionary.
++
++    federated_mlp uses the federated model AND the federated scaler (v1 used the
++    centralised scaler for the federated model, which breaks if either is retrained).
++    `custom_mlp` is accepted for backward compatibility and ignored for federated_mlp.
++    """
++    if model_type not in MODEL_TYPES:
++        raise ValueError(f"Unknown model_type '{model_type}'. Expected one of {list(MODEL_TYPES)}")
++    cols = check_feature_set(feature_set)
++    vec = feature_vector(feature_row, cols)
+ 
+     if model_type == "random_forest":
+-        rf = artifacts["rf"]
+-        probs = rf.predict_proba(vec)[0]
+-        pred_cls = int(np.argmax(probs))
++        probs = load_ml_artifacts(feature_set)["rf"].predict_proba(vec)[0]
+     else:
+-        scaler = artifacts["scaler"]
+-        mlp = custom_mlp if custom_mlp is not None else artifacts["mlp"]
+-        mlp.eval()
+-        scaled = scaler.transform(vec)
+-        with torch.no_grad():
+-            logits = mlp(torch.tensor(scaled, dtype=torch.float32))
+-            probs = torch.softmax(logits, dim=1)[0].numpy()
+-        pred_cls = int(np.argmax(probs))
++        if model_type == "federated_mlp":
++            from federated.fl_runner import load_federated_bundle  # local import avoids a cycle
++            fb = load_federated_bundle(feature_set=feature_set)
++            mlp, scaler = fb["model"], fb["scaler"]
++        else:
++            art = load_ml_artifacts(feature_set)
++            mlp = custom_mlp if custom_mlp is not None else art["mlp"]
++            scaler = art["scaler"]
++        probs = _mlp_predict_proba(mlp, scaler.transform(vec))[0]
+ 
++    pred_cls = int(np.argmax(probs))
+     return {
+         "model_type": model_type,
++        "feature_set": feature_set,
+         "predicted_class": pred_cls,
+         "predicted_label": COLLISION_LABELS[pred_cls],
+         "confidence": round(float(probs[pred_cls]), 4),
+-        "probabilities": {COLLISION_LABELS[i]: round(float(probs[i]), 4) for i in range(5)},
++        "probabilities": {COLLISION_LABELS[i]: round(float(probs[i]), 4) for i in range(NUM_CLASSES)},
+     }
+ 
+ 
+ if __name__ == "__main__":
+-    res = train_centralized_models()
+-    print("RF Accuracy:", res["random_forest"]["accuracy"], "F1:", res["random_forest"]["f1_score"])
+-    print("MLP Accuracy:", res["centralized_mlp"]["accuracy"], "F1:", res["centralized_mlp"]["f1_score"])
++    for fs in FEATURE_SETS:
++        res = train_centralized_models(feature_set=fs)
++        for m in ("random_forest", "centralized_mlp"):
++            r = res[m]
++            print(f"[{fs}] {m}: acc {r['accuracy']} macro-F1 {r['f1_score']} hazard-miss {r['hazard_miss_rate']}")
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/requirements-lock.txt v2/requirements-lock.txt
+--- orig/requirements-lock.txt	1970-01-01 00:00:00.000000000 +0000
++++ v2/requirements-lock.txt	2026-12-09 17:50:25.288339392 +0000
+@@ -0,0 +1,12 @@
++# Versions verified on 2026-12-09 (Python 3.13, Linux, CPU). pygame not tested (needs a display).
++Flask==3.1.3
++flask-cors==6.0.5
++flwr==1.46.0
++joblib==1.6.0
++numpy==2.5.5
++pandas==3.1.2
++pyserial==3.5
++pytest==9.2.0
++scikit-learn==1.9.1
++shap==0.54.1
++torch==2.15.0
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/requirements.txt v2/requirements.txt
+--- orig/requirements.txt	2026-12-09 17:36:19.529657293 +0000
++++ v2/requirements.txt	2026-12-09 17:50:25.062526867 +0000
+@@ -1,3 +1,5 @@
++# FedXCollision backend / ML. Minimums as in v1, plus pyserial and pytest.
++# Exact versions used for the verified v2 run are in requirements-lock.txt.
+ Flask>=3.1.0
+ flask-cors>=6.0.0
+ numpy>=2.0.0
+@@ -8,3 +10,5 @@
+ shap>=0.46.0
+ pygame>=2.6.0
+ joblib>=1.4.0
++pyserial>=3.5
++pytest>=8.0
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/simulation/collision.py v2/simulation/collision.py
+--- orig/simulation/collision.py	2026-12-09 17:36:19.522839689 +0000
++++ v2/simulation/collision.py	2026-12-09 17:40:24.508009226 +0000
+@@ -231,6 +231,19 @@
+         "agv1_y": round(y1, 4),
+         "agv2_x": round(x2, 4),
+         "agv2_y": round(y2, 4),
++        # Raw instantaneous state (no lookahead) used by the raw-state model variant
++        "agv1_vx": round(vx1, 4),
++        "agv1_vy": round(vy1, 4),
++        "agv2_vx": round(vx2, 4),
++        "agv2_vy": round(vy2, 4),
++        "agv1_next_x": int(agv1.next_node()[0]),
++        "agv1_next_y": int(agv1.next_node()[1]),
++        "agv1_next2_x": int(agv1.route[(agv1.segment + 2) % len(agv1.route)][0]),
++        "agv1_next2_y": int(agv1.route[(agv1.segment + 2) % len(agv1.route)][1]),
++        "agv2_next_x": int(agv2.next_node()[0]),
++        "agv2_next_y": int(agv2.next_node()[1]),
++        "agv2_next2_x": int(agv2.route[(agv2.segment + 2) % len(agv2.route)][0]),
++        "agv2_next2_y": int(agv2.route[(agv2.segment + 2) % len(agv2.route)][1]),
+         "agv1_speed": round(speed1, 4),
+         "agv2_speed": round(speed2, 4),
+         "relative_speed": round(rel_speed, 4),
+diff -ruN -x __pycache__ -x artifacts -x '*.csv' -x '*.meta.json' -x reports -x experiments -x tests orig/simulation/core.py v2/simulation/core.py
+--- orig/simulation/core.py	2026-12-09 17:36:19.522157597 +0000
++++ v2/simulation/core.py	2026-12-09 17:39:46.888464453 +0000
+@@ -83,7 +83,11 @@
+ 
+ @dataclass
+ class AGV:
+-    """Autonomous Guided Vehicle kinematic state on a cyclic waypoint route."""
++    """Autonomous Guided Vehicle kinematic state on a cyclic waypoint route.
++
++    `speed` is the physical speed in grid cells per second (constant along all
++    segments, including the closing segment back to route[0]).
++    """
+ 
+     name: str
+     route: List[Tuple[int, int]]
+@@ -105,6 +109,12 @@
+         self.destination = self.route[-1]
+         self.heading = self.target_heading()
+ 
++    def segment_length(self, seg: int) -> float:
++        """Euclidean length of route segment `seg` (min 1e-6 to avoid division by zero)."""
++        a = self.route[seg % len(self.route)]
++        b = self.route[(seg + 1) % len(self.route)]
++        return max(1e-6, math.hypot(b[0] - a[0], b[1] - a[1]))
++
+     def target_heading(self) -> float:
+         start = self.route[self.segment]
+         end = self.route[(self.segment + 1) % len(self.route)]
+@@ -118,10 +128,24 @@
+         if self.paused or dt <= 0:
+             return
+ 
+-        self.progress += self.speed * dt
+-        while self.progress >= 1.0:
+-            self.progress -= 1.0
+-            self.segment = (self.segment + 1) % len(self.route)
++        # Constant physical speed (grid cells / second): progress along a segment
++        # advances at speed / segment_length. (v1 advanced progress at `speed`
++        # per second regardless of segment length, so AGVs moved up to 17x
++        # faster on long segments, e.g. the route wrap-around segment.)
++        remaining = self.speed * dt
++        n = len(self.route)
++        guard = 0
++        while remaining > 0 and guard < 4 * n:
++            guard += 1
++            seg_len = self.segment_length(self.segment)
++            dist_left = (1.0 - self.progress) * seg_len
++            if remaining < dist_left:
++                self.progress += remaining / seg_len
++                remaining = 0.0
++            else:
++                remaining -= dist_left
++                self.progress = 0.0
++                self.segment = (self.segment + 1) % n
+ 
+         # Smooth heading interpolation for realistic turning in 3D
+         target = self.target_heading()
+@@ -143,12 +167,22 @@
+             x, y = self.grid_position()
+             return (x, y, self.segment, self.progress)
+ 
+-        total_prog = self.progress + self.speed * t_ahead
+-        seg = self.segment
+         n = len(self.route)
+-        steps = int(math.floor(total_prog))
+-        seg = (seg + steps) % n
+-        prog = total_prog - steps
++        seg = self.segment
++        prog = self.progress
++        remaining = self.speed * t_ahead
++        guard = 0
++        while remaining > 0 and guard < 4 * n + int(remaining) + 4:
++            guard += 1
++            seg_len = self.segment_length(seg)
++            dist_left = (1.0 - prog) * seg_len
++            if remaining < dist_left:
++                prog += remaining / seg_len
++                remaining = 0.0
++            else:
++                remaining -= dist_left
++                prog = 0.0
++                seg = (seg + 1) % n
+         start = self.route[seg]
+         end = self.route[(seg + 1) % n]
+         x = start[0] + (end[0] - start[0]) * prog
+@@ -162,9 +196,10 @@
+         _, _, seg, _ = self.position_at(t_ahead)
+         start = self.route[seg]
+         end = self.route[(seg + 1) % len(self.route)]
++        seg_len = self.segment_length(seg)
+         return (
+-            (end[0] - start[0]) * self.speed,
+-            (end[1] - start[1]) * self.speed,
++            (end[0] - start[0]) / seg_len * self.speed,
++            (end[1] - start[1]) / seg_len * self.speed,
+         )
+ 
+     def physical_speed(self) -> float:
+@@ -186,12 +221,12 @@
+         results: List[Tuple[Tuple[int, int], float]] = []
+         n = len(self.route)
+         # Time to finish current segment
+-        t = (1.0 - self.progress) / self.speed
++        t = (1.0 - self.progress) * self.segment_length(self.segment) / self.speed
+         seg_idx = (self.segment + 1) % n
+         while t <= horizon_sec and len(results) < n + 1:
+             results.append((self.route[seg_idx], t))
++            t += self.segment_length(seg_idx) / self.speed
+             seg_idx = (seg_idx + 1) % n
+-            t += 1.0 / self.speed
+         return results
+ 
+     def position(self, cell_size: int = 40) -> Tuple[int, int]:
